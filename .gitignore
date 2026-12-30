@@ -1,0 +1,9 @@
+PORT=5000
+
+JWT_SECRET=ضع_سراً_عشوائياً_طويلاً_هنا
+
+BOOTSTRAP_ADMIN=false
+
+ADMIN_USERNAME=
+ADMIN_PASSWORD=
+ADMIN_NAME=
