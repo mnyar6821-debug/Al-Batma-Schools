@@ -1,2 +1,17 @@
-# Al-Batma-Schools
-Al-Batma Schools – A comprehensive national educational management system for school administration, teachers, students, parents, attendance, academic performance, messaging, and school activities. Built with a modern Arabic RTL interface and secure role-based access.
+مدارس البطمة – Al-Batma Schools
+نظام وطني متكامل للإدارة التعليمية والمدرسية.
+يهدف المشروع إلى توفير منصة تعليمية رقمية متكاملة لإدارة المدارس والمعلمين والطلاب وأولياء الأمور، ومتابعة الحضور والغياب والتحصيل الدراسي والرسائل والأنشطة المدرسية.
+المكونات الرئيسية
+إدارة المدارس والمستخدمين والصلاحيات.
+ملفات المعلمين والطلاب.
+متابعة الحضور والانصراف.
+متابعة الأداء والتحصيل الدراسي.
+بوابة خاصة لأولياء الأمور.
+مراسلات خاصة بين ولي الأمر والمعلم.
+الإعلانات والأنشطة والمتفوقون.
+واجهة عربية بالكامل باتجاه RTL.
+حماية الحسابات والبيانات وفق صلاحيات كل مستخدم.
+مبدأ العمل
+كل مدرسة مستقلة ببياناتها وصلاحياتها، مع إدارة مركزية للمشروع.
+الحالة
+قيد التطوير.
