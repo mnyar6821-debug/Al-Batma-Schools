@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,456 +6,308 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#082d62">
 <title>مدارس البطمة</title>
-
-<style>
-:root{
---navy:#082d62;
---blue:#14518c;
---gold:#d5ad55;
---cream:#f7f5ef;
---white:#fff;
---text:#26374d;
-}
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Tahoma,Arial,sans-serif;
-background:#edf1f7;
-color:var(--text)
-}
-button{font-family:inherit;cursor:pointer}
-.topbar{
-background:linear-gradient(120deg,#061b3e,#124c87);
-color:white;
-padding:12px 4%;
-border-bottom:4px solid var(--gold)
-}
-.toprow{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:12px;
-flex-wrap:wrap
-}
-.identity{display:flex;align-items:center;gap:12px}
-.emblem{
-width:55px;height:55px;
-border:2px solid var(--gold);
-border-radius:50%;
-display:grid;place-items:center;
-font-size:28px;
-background:#ffffff16
-}
-.identity h1{font-size:22px;margin:0 0 5px}
-.identity small{color:#dbe6f4}
-.clock{text-align:left;font-size:12px;line-height:1.8}
-.container{width:min(1200px,95%);margin:auto}
-.schools{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:15px;
-margin:18px 0
-}
-.school{
-background:white;
-border-radius:14px;
-border:1px solid #e0e6ef;
-border-bottom:4px solid var(--gold);
-padding:14px;
-display:flex;
-align-items:center;
-gap:12px;
-box-shadow:0 4px 13px #102a4310
-}
-.school-icon{
-width:55px;height:55px;flex-shrink:0;
-border-radius:50%;
-background:#eaf0f9;
-display:grid;place-items:center;
-font-size:27px
-}
-.school h2{font-size:16px;color:var(--navy);margin:0 0 7px}
-.school p{font-size:11px;color:#7a899d;margin:0}
-.school button{
-margin-top:8px;
-border:0;background:var(--navy);
-color:white;border-radius:6px;padding:7px 13px
-}
-.hero{
-height:230px;
-border-radius:16px;
-overflow:hidden;
-position:relative;
-display:grid;
-place-items:center;
-text-align:center;
-color:white;
-background:
-linear-gradient(90deg,#061c43d9,#124b85d9),
-linear-gradient(135deg,#173e70,#082d62);
-border:1px solid #ffffff30
-}
-.hero:before{
-content:"";
-position:absolute;
-inset:12px;
-border:1px solid #d5ad5570;
-border-radius:11px;
-pointer-events:none
-}
-.hero-content{position:relative;padding:20px}
-.hero h2{font-size:clamp(25px,4vw,38px);margin:0}
-.hero p{line-height:2;color:#e2eaf5}
-.goldline{height:4px;width:85px;background:var(--gold);margin:14px auto}
-.dashboard{
-display:grid;
-grid-template-columns:1.1fr 1fr;
-gap:16px;
-margin-top:22px
-}
-.panel{
-background:white;
-border:1px solid #e0e6ef;
-border-radius:15px;
-padding:15px;
-box-shadow:0 4px 14px #102a4309
-}
-.panel-title{
-color:var(--navy);
-font-size:17px;
-font-weight:bold;
-margin:0 0 15px;
-padding-bottom:10px;
-border-bottom:2px solid #eee5d2
-}
-.roles{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px
-}
-.role{
-border:1px solid #e1e6ef;
-border-radius:13px;
-background:#fbfcfe;
-padding:13px 6px;
-text-align:center;
-color:var(--navy);
-transition:.2s
-}
-.role:hover{border-color:var(--gold);transform:translateY(-3px)}
-.circle{
-width:72px;height:72px;
-margin:0 auto 9px;
-border-radius:50%;
-border:3px solid var(--gold);
-background:linear-gradient(145deg,#e3ebf7,#fff);
-display:grid;place-items:center;
-font-size:32px
-}
-.role strong{font-size:13px}
-.media-stack{display:grid;gap:12px}
-.ad{
-min-height:112px;
-background:linear-gradient(130deg,#f4f0e5,#e8edf6);
-border:1px dashed #c9ad6e;
-border-radius:11px;
-display:grid;place-items:center;
-text-align:center;
-padding:15px;
-color:#536782;
-line-height:2
-}
-.video{
-min-height:112px;
-background:linear-gradient(135deg,#061e45,#15518b);
-border-radius:11px;
-color:white;
-display:grid;
-place-items:center;
-text-align:center;
-font-size:34px;
-padding:12px
-}
-.video small{font-size:12px;display:block;color:#e0e9f5}
-.metrics{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:12px;
-margin-top:17px
-}
-.metric{
-background:white;
-border:1px solid #e1e6ef;
-border-radius:12px;
-padding:15px 7px;
-text-align:center
-}
-.metric span{display:block;font-size:25px;margin-bottom:7px}
-.metric strong{font-size:12px;color:var(--navy)}
-.metric small{display:block;font-size:10px;color:#7c8a9d;margin-top:6px}
-.achievers{
-display:grid;
-grid-template-columns:repeat(5,1fr);
-gap:12px
-}
-.person{
-background:white;
-border:1px solid #e1e6ef;
-border-radius:13px;
-text-align:center;
-padding:12px 5px
-}
-.photo{
-width:68px;height:68px;
-border-radius:50%;
-margin:0 auto 9px;
-background:linear-gradient(145deg,#e5edf7,#f9f6ed);
-border:3px solid var(--gold);
-display:grid;place-items:center;
-font-size:28px
-}
-.person strong{font-size:12px;color:var(--navy)}
-.person small{display:block;color:#8995a5;font-size:10px;margin-top:5px}
-.section{margin-top:25px}
-.login{
-max-width:440px;
-margin:30px auto;
-padding:20px;
-background:white;
-border:1px solid #e1e6ef;
-border-radius:14px
-}
-.login h3{text-align:center;color:var(--navy)}
-.login label{display:block;margin:13px 0 7px;font-size:13px}
-.login input{
-width:100%;padding:12px;
-border:1px solid #cdd7e4;border-radius:8px;font:inherit
-}
-.login button{
-width:100%;margin-top:15px;
-padding:12px;border:0;border-radius:8px;
-background:var(--navy);color:white
-}
-#message{text-align:center;font-size:13px;line-height:1.8}
-footer{
-background:#061b3e;
-border-top:4px solid var(--gold);
-color:#dce6f4;
-text-align:center;
-padding:22px;
-font-size:12px;
-line-height:2;
-margin-top:35px
-}
-@media(max-width:650px){
-.schools{grid-template-columns:1fr}
-.dashboard{grid-template-columns:1fr}
-.metrics{grid-template-columns:1fr 1fr}
-.achievers{grid-template-columns:repeat(3,1fr)}
-.clock{text-align:right}
-.hero{height:200px}
-}
-</style>
+<link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
 
 <header class="topbar">
-<div class="toprow">
-<div class="identity">
-<div class="emblem">🏫</div>
-<div>
-<h1>مدارس البطمة</h1>
-<small>منظومة الإدارة التعليمية</small>
-</div>
-</div>
-<div class="clock">
-<div id="date"></div>
-<div id="time"></div>
-</div>
-</div>
+  <div class="toprow">
+    <div class="identity">
+      <div class="emblem">🏫</div>
+      <div>
+        <h1>مدارس البطمة</h1>
+        <small>منظومة الإدارة التعليمية</small>
+      </div>
+    </div>
+    <div class="clock">
+      <div id="date"></div>
+      <div id="time"></div>
+    </div>
+  </div>
 </header>
 
 <main class="container">
 
-<section class="schools">
+  <section class="schools">
 
-<div class="school">
-<div class="school-icon">🏫</div>
-<div>
-<h2>مدرسة البراء بن عازب</h2>
-<p>الإدارة والهيئة التعليمية والطلاب</p>
-<button onclick="chooseSchool('مدرسة البراء بن عازب')">دخول المدرسة</button>
-</div>
-</div>
+    <div class="school">
+      <div class="school-icon">🏫</div>
+      <div>
+        <h2>مدرسة البراء بن عازب</h2>
+        <p>الإدارة والهيئة التعليمية والطلاب</p>
+        <button onclick="chooseSchool('مدرسة البراء بن عازب')">دخول المدرسة</button>
+      </div>
+    </div>
 
-<div class="school">
-<div class="school-icon">📚</div>
-<div>
-<h2>مدرسة نبع العلم</h2>
-<p>الإدارة والهيئة التعليمية والطلاب</p>
-<button onclick="chooseSchool('مدرسة نبع العلم')">دخول المدرسة</button>
-</div>
-</div>
+    <div class="school">
+      <div class="school-icon">📚</div>
+      <div>
+        <h2>مدرسة نبع العلم</h2>
+        <p>الإدارة والهيئة التعليمية والطلاب</p>
+        <button onclick="chooseSchool('مدرسة نبع العلم')">دخول المدرسة</button>
+      </div>
+    </div>
 
-</section>
+  </section>
 
-<section class="hero">
-<div class="hero-content">
-<h2>مدارس البطمة</h2>
-<div class="goldline"></div>
-<p>معاً نصنع جيلاً مبدعاً<br>في كل طالب معلّم</p>
-</div>
-</section>
+  <section class="hero">
+    <div class="hero-content">
+      <h2>مدارس البطمة</h2>
+      <div class="goldline"></div>
+      <p>معاً نصنع جيلاً مبدعاً<br>في كل طالب معلّم</p>
+    </div>
+  </section>
 
-<section class="dashboard">
+  <section class="dashboard">
 
-<div class="panel">
-<h3 class="panel-title">بوابات المدرسة</h3>
-<div class="roles">
+    <div class="panel">
+      <h3 class="panel-title">بوابات المدرسة</h3>
 
-<button class="role" onclick="chooseRole('مديرة المدرسة')">
-<div class="circle">👩‍💼</div>
-<strong>مديرة المدرسة</strong>
-</button>
+      <div class="roles">
 
-<button class="role" onclick="chooseRole('المعلمة')">
-<div class="circle">👩‍🏫</div>
-<strong>المعلمة</strong>
-</button>
+        <button class="role" onclick="chooseRole('مديرة المدرسة')">
+          <div class="circle">👩‍💼</div>
+          <strong>مديرة المدرسة</strong>
+        </button>
 
-<button class="role" onclick="chooseRole('أصدقاء المدرسة')">
-<div class="circle">🤝</div>
-<strong>أصدقاء المدرسة</strong>
-</button>
+        <button class="role" onclick="chooseRole('المعلمة')">
+          <div class="circle">👩‍🏫</div>
+          <strong>المعلمة</strong>
+        </button>
 
-<button class="role" onclick="chooseRole('ولي الأمر')">
-<div class="circle">👨‍👩‍👦</div>
-<strong>ولي الأمر</strong>
-</button>
+        <button class="role" onclick="chooseRole('أصدقاء المدرسة')">
+          <div class="circle">🤝</div>
+          <strong>أصدقاء المدرسة</strong>
+        </button>
 
-</div>
-</div>
+        <button class="role" onclick="chooseRole('ولي الأمر')">
+          <div class="circle">👨‍👩‍👦</div>
+          <strong>ولي الأمر</strong>
+        </button>
 
-<div class="panel">
-<h3 class="panel-title">الإعلانات والوسائط</h3>
-<div class="media-stack">
-<div class="ad">
-📢 الإعلانات والأخبار المدرسية
-<br>مساحة مخصصة لإعلانات المدرسة
-</div>
-<div class="video">
-▶
-<small>نافذة الفيديو والأنشطة المدرسية</small>
-</div>
-</div>
-</div>
+      </div>
+    </div>
 
-</section>
+    <div class="panel">
+      <h3 class="panel-title">الإعلانات والوسائط</h3>
 
-<section class="metrics">
-<div class="metric">
-<span>👨‍🎓</span>
-<strong>عدد الطلاب</strong>
-<small>حسب بيانات المدرسة</small>
-</div>
-<div class="metric">
-<span>🌤️</span>
-<strong>الطقس</strong>
-<small>حسب موقع المدرسة</small>
-</div>
-<div class="metric">
-<span>🕌</span>
-<strong>مواقيت الصلاة</strong>
-<small>حسب موقع المدرسة</small>
-</div>
-<div class="metric">
-<span>📅</span>
-<strong>الأنشطة</strong>
-<small>أخبار ومواعيد المدرسة</small>
-</div>
-</section>
+      <div class="media-stack">
+        <div class="ad">
+          📢 الإعلانات والأخبار المدرسية
+          <br>
+          مساحة مخصصة لإعلانات المدرسة
+        </div>
 
-<section class="section">
-<h3 class="panel-title">🏆 المتفوقون</h3>
-<div class="achievers">
-<div class="person"><div class="photo">🏅</div><strong>المتفوق الأول</strong><small>اسم الطالب</small></div>
-<div class="person"><div class="photo">⭐</div><strong>المتفوق الثاني</strong><small>اسم الطالب</small></div>
-<div class="person"><div class="photo">🏆</div><strong>المتفوق الثالث</strong><small>اسم الطالب</small></div>
-<div class="person"><div class="photo">🌟</div><strong>المتفوق الرابع</strong><small>اسم الطالب</small></div>
-<div class="person"><div class="photo">🎖️</div><strong>المتفوق الخامس</strong><small>اسم الطالب</small></div>
-</div>
-</section>
+        <div class="video">
+          ▶
+          <small>نافذة الفيديو والأنشطة المدرسية</small>
+        </div>
+      </div>
+    </div>
 
-<section class="login" id="login">
-<h3 id="loginTitle">تسجيل الدخول</h3>
-<form id="loginForm">
-<label for="username">اسم المستخدم</label>
-<input id="username" autocomplete="username" required>
-<label for="password">كلمة المرور</label>
-<input id="password" type="password" autocomplete="current-password" required>
-<button id="loginButton" type="submit">دخول الحساب</button>
-</form>
-<p id="message" role="status"></p>
-</section>
+  </section>
+
+  <section class="metrics">
+
+    <div class="metric">
+      <span>👨‍🎓</span>
+      <strong>عدد الطلاب</strong>
+      <small>حسب بيانات المدرسة</small>
+    </div>
+
+    <div class="metric">
+      <span>🌤️</span>
+      <strong>الطقس</strong>
+      <small>حسب موقع المدرسة</small>
+    </div>
+
+    <div class="metric">
+      <span>🕌</span>
+      <strong>مواقيت الصلاة</strong>
+      <small>حسب موقع المدرسة</small>
+    </div>
+
+    <div class="metric">
+      <span>📅</span>
+      <strong>الأنشطة</strong>
+      <small>أخبار ومواعيد المدرسة</small>
+    </div>
+
+  </section>
+
+  <section class="section">
+    <h3 class="panel-title">🏆 المتفوقون</h3>
+
+    <div class="achievers">
+
+      <div class="person">
+        <div class="photo">🏅</div>
+        <strong>المتفوق الأول</strong>
+        <small>اسم الطالب</small>
+      </div>
+
+      <div class="person">
+        <div class="photo">⭐</div>
+        <strong>المتفوق الثاني</strong>
+        <small>اسم الطالب</small>
+      </div>
+
+      <div class="person">
+        <div class="photo">🏆</div>
+        <strong>المتفوق الثالث</strong>
+        <small>اسم الطالب</small>
+      </div>
+
+      <div class="person">
+        <div class="photo">🌟</div>
+        <strong>المتفوق الرابع</strong>
+        <small>اسم الطالب</small>
+      </div>
+
+      <div class="person">
+        <div class="photo">🎖️</div>
+        <strong>المتفوق الخامس</strong>
+        <small>اسم الطالب</small>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="login" id="login">
+
+    <h3 id="loginTitle">تسجيل الدخول</h3>
+
+    <form id="loginForm">
+
+      <label for="username">اسم المستخدم</label>
+      <input id="username" autocomplete="username" required>
+
+      <label for="password">كلمة المرور</label>
+      <input id="password" type="password"
+        autocomplete="current-password" required>
+
+      <button id="loginButton" type="submit">
+        دخول الحساب
+      </button>
+
+    </form>
+
+    <p id="message" role="status"></p>
+
+  </section>
 
 </main>
 
 <footer>
-<strong>مدارس البطمة</strong>
-<br>منظومة تعليمية متكاملة
-<br>Al-Batma Schools
+  <strong>مدارس البطمة</strong>
+  <br>
+  منظومة تعليمية متكاملة
+  <br>
+  Al-Batma Schools
 </footer>
 
 <script>
+'use strict';
+
 let schoolName = '';
 
-function clock(){
-const now = new Date();
-document.getElementById('date').textContent =
-now.toLocaleDateString('ar',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-document.getElementById('time').textContent =
-now.toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+function clock() {
+  const now = new Date();
+
+  document.getElementById('date').textContent =
+    now.toLocaleDateString('ar', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+
+  document.getElementById('time').textContent =
+    now.toLocaleTimeString('ar', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    });
 }
+
 clock();
-setInterval(clock,1000);
+setInterval(clock, 1000);
 
-function chooseSchool(name){
-schoolName=name;
-document.getElementById('loginTitle').textContent='تسجيل الدخول - '+name;
-document.getElementById('login').scrollIntoView({behavior:'smooth'});
+function chooseSchool(name) {
+  schoolName = name;
+
+  document.getElementById('loginTitle').textContent =
+    'تسجيل الدخول - ' + name;
+
+  document.getElementById('login').scrollIntoView({
+    behavior: 'smooth'
+  });
 }
 
-function chooseRole(role){
-document.getElementById('loginTitle').textContent=
-role+(schoolName?' - '+schoolName:'');
-document.getElementById('login').scrollIntoView({behavior:'smooth'});
+function chooseRole(role) {
+  document.getElementById('loginTitle').textContent =
+    role + (schoolName ? ' - ' + schoolName : '');
+
+  document.getElementById('login').scrollIntoView({
+    behavior: 'smooth'
+  });
 }
 
-document.getElementById('loginForm').addEventListener('submit',async function(e){
-e.preventDefault();
-const message=document.getElementById('message');
-const button=document.getElementById('loginButton');
-const username=document.getElementById('username').value.trim();
-const password=document.getElementById('password').value;
-button.disabled=true;
-message.textContent='جارٍ التحقق من الحساب...';
-try{
-const response=await fetch('/api/auth/login',{
-method:'POST',
-headers:{'Content-Type':'application/json'},
-body:JSON.stringify({username,password})
-});
-const result=await response.json();
-if(!response.ok) throw new Error(result.error||'تعذر تسجيل الدخول');
-window.schoolSession={token:result.token,user:result.user};
-message.textContent='تم تسجيل الدخول بنجاح: '+result.user.fullName;
-}catch(error){
-message.textContent=error.message;
-}finally{
-button.disabled=false;
-}
-});
+document.getElementById('loginForm').addEventListener(
+  'submit',
+  async function(event) {
+
+    event.preventDefault();
+
+    const message = document.getElementById('message');
+    const button = document.getElementById('loginButton');
+
+    const username =
+      document.getElementById('username').value.trim();
+
+    const password =
+      document.getElementById('password').value;
+
+    button.disabled = true;
+    message.textContent = 'جارٍ التحقق من الحساب...';
+
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          username,
+          password
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.error || 'تعذر تسجيل الدخول'
+        );
+      }
+
+      window.schoolSession = {
+        token: result.token,
+        user: result.user
+      };
+
+      message.textContent =
+        'تم تسجيل الدخول بنجاح: ' + result.user.fullName;
+
+    } catch (error) {
+      message.textContent = error.message;
+
+    } finally {
+      button.disabled = false;
+    }
+  }
+);
 </script>
 
 </body>
