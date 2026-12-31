@@ -1,144 +1,269 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#082b63">
-<title>مِداد الوطنية</title>
-<style>
-:root{--blue:#082b63;--blue2:#0d438c;--gold:#e8b83f;--bg:#f3f6fb;--ink:#142b4d;--muted:#718096;--line:#dce4ef}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
-header{background:linear-gradient(115deg,#061d48,#0d438c);color:#fff;padding:15px max(14px,calc((100% - 1100px)/2))}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:var(--blue);font-weight:bold;font-size:24px}
-h1{font-size:19px;margin:0 0 5px}.brand p{font-size:11px;color:#dce8fa;margin:0;line-height:1.7}
-.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:11px}.pill{border:1px solid #ffffff35;border-radius:18px;padding:7px 10px}
-nav{display:flex;gap:5px;overflow:auto;background:#061d48;padding:8px max(8px,calc((100% - 1100px)/2));position:sticky;top:0;z-index:3}
-nav button{border:0;background:transparent;color:white;padding:10px 12px;border-radius:8px;white-space:nowrap;font-size:11px}nav button.active{background:#0d438c}
-main{max-width:1100px;margin:18px auto;padding:0 13px}.hidden{display:none!important}
-.login,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:12px}
-.login{max-width:700px;margin:22px auto}.login h2{text-align:center;color:var(--blue)}.sub,.muted{color:var(--muted);font-size:11px;line-height:1.9}.sub{text-align:center}
-.rolegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}.role{border:1px solid var(--line);background:#f8faff;border-radius:10px;padding:12px 5px;color:#173b68;font-weight:bold;font-size:11px;min-height:62px}.role.selected{border:2px solid #c89a2d;background:#fff6dc}
-label{display:block;font-size:11px;margin:9px 0 5px;color:#405779}input,select,textarea{width:100%;padding:11px;border:1px solid #d8e1ed;border-radius:8px;background:white;font:12px Tahoma,Arial}
-button{cursor:pointer}.btn{border:0;background:var(--blue2);color:white;border-radius:8px;padding:11px 14px;font-size:11px;font-weight:bold;margin-top:8px}.loginbox{background:#f5f8ff;border:1px solid var(--line);border-radius:12px;padding:14px}.loginbox .btn{width:100%}
-.codes{margin-top:13px;border:1px solid #eee0a8;background:#fffdf2;border-radius:12px;padding:12px}.codegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.codeitem{background:white;border:1px solid #eee4bc;border-radius:9px;padding:9px;font-size:10px}.codeitem span{display:block;background:#f1f4f5;padding:6px;margin-top:5px;text-align:center;font-family:monospace}
-.notice{background:#fff9e8;border:1px solid #f0e0a9;border-radius:10px;padding:11px;margin-top:12px;font-size:10px;line-height:1.9;color:#76601f}
-.pagehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.pagehead h2{font-size:19px;color:var(--blue);margin:0}.scope{background:#fff5d6;border:1px solid #eddfa8;border-radius:20px;padding:8px 11px;font-size:10px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:13px}.stat span{font-size:10px;color:var(--muted)}.stat b{display:block;font-size:20px;color:var(--blue);margin-top:7px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.panel h3{font-size:13px;color:var(--blue);margin:0 0 10px}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.action{border:1px solid var(--line);background:#f8faff;border-radius:9px;padding:11px;text-align:right;color:#173b68;font-size:11px;min-height:55px}
-table{width:100%;border-collapse:collapse;font-size:10px}th{background:var(--blue);color:white;text-align:right;padding:10px 7px}td{padding:9px 7px;border-bottom:1px solid #edf1ee}.status{display:inline-block;background:#e4f7ed;color:#0b6b4d;border-radius:20px;padding:4px 7px;font-size:9px}
-.field{margin:9px 0}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.foot{text-align:center;color:#9aa49f;font-size:10px;padding:18px}
-@media(max-width:650px){.rolegrid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}.login{margin:14px 5px;padding:14px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدارس البطمة — واجهة مداد الوطني</title>
+  <style>
+    :root {
+      --bg-navy: #0f356c;
+      --bg-card: #164486;
+      --bg-soft: rgba(255, 255, 255, 0.08);
+      --text-main: #ffffff;
+      --text-muted: #d6e4f7;
+      --accent: #38bdf8;
+      --border: rgba(255, 255, 255, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #0b2956 0%, var(--bg-navy) 100%);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+
+    .brand p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-tabs button {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .nav-tabs button.active {
+      background: var(--accent);
+      color: #06213d;
+      font-weight: 700;
+      border-color: transparent;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .hero-card img {
+      width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #081e3e;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .fallback-box {
+      display: none;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .stat .label {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .stat .value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .thumb {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .thumb span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">م</div><div><h1>مِداد الوطنية</h1><p>المنظومة الوطنية للإدارة التربوية والتعليمية في سوريا<br>منظومة واحدة… لمستقبل التعليم</p></div></div>
-<div class="top"><span class="pill" id="headerScope">بوابة الدخول الموحد</span><span class="pill" id="headerUser">اختر المسمى الوظيفي</span><button class="pill hidden" id="logout">تسجيل الخروج</button></div></header>
-<nav id="nav" class="hidden"></nav>
-<main>
-<section id="login" class="login">
-<h2>تسجيل الدخول إلى مِداد</h2><p class="sub">اختر المسمى الوظيفي ثم أدخل رمز الدخول التجريبي.</p>
-<div class="rolegrid" id="roleGrid"></div>
-<div class="loginbox"><label id="codeLabel">رمز الدخول</label><input id="pin" placeholder="أدخل رمز الدخول" autocomplete="off"><button class="btn" onclick="login()">دخول</button><div id="loginError" class="muted"></div></div>
-<div class="codes"><b>رموز المعاينة التجريبية</b><div class="codegrid" id="codeGrid"></div></div>
-<div class="notice">تنبيه: هذه نسخة تجريبية تعمل داخل المتصفح وتحفظ البيانات على الجهاز فقط. الرموز ليست حماية حقيقية. لا تدخل بيانات طلاب حقيقية قبل بناء خادم وقاعدة بيانات وتسجيل دخول آمن.</div>
-</section>
-<section id="app" class="hidden"><div class="pagehead"><div><h2 id="pageTitle">لوحة العمل</h2><p class="muted" id="pageDesc"></p></div><span class="scope" id="scopeLabel"></span></div><div id="content"></div><div class="notice" id="permissionNote"></div></section>
-</main><div class="foot">مِداد الوطنية – نموذج تجريبي للواجهات</div>
-<script>
-const roles=[
-{id:'ministry',name:'الوزارة / المدير العام',code:'ADMIN-2026',scope:'الجمهورية العربية السورية'},
-{id:'directorate',name:'مديرية التربية',code:'DIR-101',scope:'مديرية التربية'},
-{id:'complex',name:'مسؤول المجمع التربوي',code:'CMP-201',scope:'المجمع التربوي'},
-{id:'principal',name:'مدير المدرسة',code:'SCH-301',scope:'المدرسة'},
-{id:'guidance',name:'مسؤول التوجيه',code:'GUID-301',scope:'الاختصاص والمدارس المكلف بها'},
-{id:'teacher',name:'المعلم / المعلمة',code:'TCH-101',scope:'الصفوف المسندة'},
-{id:'parent',name:'ولي أمر الطالب',code:'PAR-701',scope:'الأبناء المرتبطون بالحساب'},
-{id:'student',name:'الطالب',code:'STU-001',scope:'ملف الطالب'}
-];
-const menus={
-ministry:['الرئيسية','المحافظات والمديريات','المجمعات والمدارس','الموارد والكادر','الطلاب والإحصاءات','الحضور والغياب','الاختبارات والنتائج','المكتبة والمناهج','الأخبار والتعاميم','النقل الإلكتروني','التقارير والإحصاءات','الشكاوى والدعم','الأرشيف والتدقيق','الأمن والصلاحيات'],
-directorate:['الرئيسية','المجمعات والمدارس','الكادر التعليمي','الطلاب والتسجيل','الحضور والغياب','الاختبارات والنتائج','المكتبة والمناهج','الأخبار والتعاميم','النقل الإلكتروني','التقارير والإحصاءات','الشكاوى والدعم'],
-complex:['الرئيسية','المدارس التابعة','الكادر التعليمي','الطلاب والصفوف','الحضور والغياب','الاختبارات والنتائج','الكتب والمناهج','التقارير والاحتياجات','الأخبار والتعاميم'],
-principal:['الرئيسية','بطاقة المدرسة','الكادر والمعلمون','الطلاب والصفوف والشعب','دوام المعلمين','الاختبارات والنتائج','الكتب والمناهج','أولياء الأمور','التعاميم والأخبار','الطلبات والشكاوى','التقارير'],
-guidance:['الرئيسية','المدارس المكلف بها','المعلمون والاختصاص','الزيارات التوجيهية','خطط الدعم والتحسين','تقارير الاختصاص','التعاميم والموارد'],
-teacher:['الرئيسية','جدولي وصفوفي','سجل الطلاب','تسجيل غياب الطلاب','الاختبارات والدرجات','الواجبات والأنشطة','الكتب والمناهج','التواصل والتعاميم'],
-parent:['الرئيسية','أبنائي','الحضور والغياب','النتائج والتقارير','الكتب والمناهج','التعاميم والأخبار','الطلبات والتواصل'],
-student:['الرئيسية','ملفي الدراسي','جدولي الدراسي','الحضور والغياب','درجاتي ونتائجي','الواجبات والأنشطة','الكتب والمناهج','الأخبار والتعاميم']
-};
-const $=id=>document.getElementById(id),KEY='midad_demo_v2';
-let selected='ministry',current=null,activeMenu='الرئيسية';
-function initialData(){return {schools:[
-{id:'NABA',name:'مدرسة نبع العلم',address:'قرية البطمة',stages:['ابتدائي'],director:'رائد الصطوف',principalCode:'SCH-301'},
-{id:'BARAA',name:'مدرسة البراء بن عازب',address:'قرية البطمة',stages:['أساسي','ثانوي'],director:'حميدة الهباد',principalCode:'SCH-302'}],teachers:[],students:[]}}
-function load(){try{let d=JSON.parse(localStorage.getItem(KEY));if(d&&d.schools)return d}catch(e){}return initialData()}
-let db=load();
-function save(){localStorage.setItem(KEY,JSON.stringify(db))}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function val(id){return $(id)?.value?.trim()||''}
-function stageOptions(){return ['ابتدائي','أساسي','ثانوي','مهني','شرعي'].map(x=>`<option>${x}</option>`).join('')}
-function gradeOptions(){return ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر'].map(x=>`<option>${x}</option>`).join('')}
-function divisionOptions(){return ['أ','ب','ج','د','هـ','و','ز','ح'].map(x=>`<option>${x}</option>`).join('')}
-function makeLogin(){
-$('roleGrid').innerHTML=roles.map(r=>`<button class="role ${r.id===selected?'selected':''}" onclick="chooseRole('${r.id}')">${r.name}</button>`).join('');
-$('codeGrid').innerHTML=roles.map(r=>`<div class="codeitem"><b>${r.name}</b><span>${r.code}</span><button class="btn" onclick="chooseRole('${r.id}');$('pin').value='${r.code}'">استخدام الرمز</button></div>`).join('');
-}
-function chooseRole(id){selected=id;let r=roles.find(x=>x.id===id);$('codeLabel').textContent='رمز الدخول – '+r.name;makeLogin();$('loginError').textContent=''}
-function login(){
-let r=roles.find(x=>x.id===selected),code=val('pin'),extra={};
-if(selected==='principal'){let s=db.schools.find(x=>x.principalCode===code);if(!s){$('loginError').textContent='رمز مدير المدرسة غير صحيح.';return}extra={schoolId:s.id,personName:s.director}}
-else if(selected==='teacher'){let t=db.teachers.find(x=>x.code===code);if(!t){$('loginError').textContent='أنشئ حساب المعلم أولاً من حساب مدير المدرسة.';return}extra={schoolId:t.schoolId,teacherId:t.id,personName:t.name}}
-else if(code!==r.code){$('loginError').textContent='الرمز غير صحيح. استخدم الرمز التجريبي الظاهر.';return}
-current={...r,...extra};activeMenu='الرئيسية';$('login').classList.add('hidden');$('app').classList.remove('hidden');$('nav').classList.remove('hidden');$('logout').classList.remove('hidden');$('headerScope').textContent=extra.schoolId?db.schools.find(s=>s.id===extra.schoolId).name:r.scope;$('headerUser').textContent=(extra.personName||r.name);buildNav();render();
-}
-function logout(){current=null;$('app').classList.add('hidden');$('nav').classList.add('hidden');$('login').classList.remove('hidden');$('logout').classList.add('hidden');$('pin').value='';$('headerScope').textContent='بوابة الدخول الموحد';$('headerUser').textContent='اختر المسمى الوظيفي'}
-$('logout').onclick=logout;
-function buildNav(){$('nav').innerHTML=menus[current.id].map(m=>`<button class="${m===activeMenu?'active':''}" onclick="go('${m}')">${m}</button>`).join('')}
-function go(m){activeMenu=m;buildNav();render()}
-function panel(t,b){return `<section class="panel"><h3>${t}</h3>${b}</section>`}
-function table(headers,rows){return `<div style="overflow:auto"><table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
-function school(){return db.schools.find(s=>s.id===current.schoolId)||db.schools[0]}
-function render(){
-let role=current.id,m=activeMenu; $('pageTitle').textContent=m==='الرئيسية'?'لوحة '+current.name:m;$('pageDesc').textContent='متابعة الأعمال بحسب نطاق الصلاحية';$('scopeLabel').textContent=current.scope;
-let html='';
-if(m==='الرئيسية'){
-let nums=role==='principal'?[db.teachers.filter(t=>t.schoolId===school().id).length,db.students.filter(s=>s.schoolId===school().id).length]:role==='complex'?[db.schools.length,db.teachers.length,db.students.length]:[db.schools.length,db.teachers.length,db.students.length];
-html=`<div class="stats"><div class="stat"><span>المدارس التجريبية</span><b>${nums[0]}</b></div><div class="stat"><span>المعلمون المسجلون</span><b>${nums[1]}</b></div><div class="stat"><span>الطلاب المسجلون</span><b>${nums[2]}</b></div><div class="stat"><span>حالة النظام</span><b>تجريبي</b></div></div>`;
-html+=panel('الوحدات الرئيسية',`<p class="muted">اختر أحد الأقسام من الشريط العلوي لمتابعة المدارس والكادر والطلاب والحضور والنتائج.</p>`);
-}else if((m.includes('مدرس')||m.includes('المحافظات')||m.includes('المجمعات'))&&role==='complex'){
-html=panel('إضافة مدرسة جديدة إلى المجمع التربوي',`<label>اسم المدرسة</label><input id="schoolName" placeholder="اسم المدرسة"><label>العنوان بالتفصيل</label><input id="schoolAddress" placeholder="القرية والمنطقة"><label>المراحل التعليمية</label><select id="schoolStages" multiple size="5">${stageOptions()}</select><label>اسم المدير / المديرة</label><input id="schoolDirector" placeholder="الاسم الكامل"><button class="btn" onclick="addSchool()">إضافة المدرسة</button><h3 style="margin-top:18px">المدارس التابعة</h3>${schoolTable()}`);
-}else if(m.includes('مدرس')||m.includes('المحافظات')||m.includes('المجمعات')){html=panel(m,schoolTable())}
-else if((m.includes('الكادر')||m.includes('المعلمون'))&&role==='principal'){
-let staff=db.teachers.filter(t=>t.schoolId===school().id);
-html=panel('إضافة معلم وتحديد تكليفه',`<label>اسم المعلم</label><input id="teacherName" placeholder="الاسم الكامل"><label>المادة / الاختصاص</label><input id="teacherSubject" placeholder="المادة"><div class="row"><div><label>المرحلة</label><select id="teacherStage">${stageOptions()}</select></div><div><label>الصف</label><select id="teacherGrade">${gradeOptions()}</select></div><div><label>الشعبة</label><select id="teacherDivision">${divisionOptions()}</select></div></div><button class="btn" onclick="addTeacher()">إضافة المعلم وإنشاء رمزه</button><h3 style="margin-top:18px">كادر المدرسة</h3>${table(['رمز الدخول','الاسم','المادة','المرحلة','الصف','الشعبة'],staff.map(t=>[t.code,esc(t.name),esc(t.subject),t.stage,t.grade,t.division]))}`);
-}else if((m.includes('الطلاب')||m.includes('سجل الطلاب'))&&role==='teacher'){
-let t=db.teachers.find(x=>x.id===current.teacherId),students=db.students.filter(x=>x.teacherId===t.id);
-html=panel('سجل الطلاب',`<p class="muted">الصف المكلف به: ${esc(t.stage+' – '+t.grade+' – '+t.division)}</p><label>اسم الطالب الكامل</label><input id="studentName" placeholder="اسم الطالب"><button class="btn" onclick="addStudent()">إضافة الطالب</button><h3 style="margin-top:18px">الطلاب</h3>${table(['الرقم','اسم الطالب','الصف','الشعبة'],students.map(s=>[s.id,esc(s.name),s.grade,s.division]))}`);
-}else if(m.includes('بطاقة المدرسة')&&role==='principal'){
-let s=school();html=panel('بطاقة المدرسة',`<p><b>${esc(s.name)}</b></p><p>العنوان: ${esc(s.address)}</p><p>المدير/ة: ${esc(s.director)}</p><p>المراحل: ${esc(s.stages.join('، '))}</p>`);
-}else if(m.includes('الحضور')||m.includes('الغياب')||m.includes('دوام')){html=panel(m,`<p class="muted">هذه الوحدة موضحة في النموذج فقط. يلزم تطوير سجل الحضور واعتماد الغياب وربطه بخادم وقاعدة بيانات مركزية قبل الاستخدام الفعلي.</p>`)}
-else if(m.includes('النتائج')||m.includes('الدرجات')||m.includes('الاختبارات')){html=panel(m,`<p class="muted">قسم الاختبارات والنتائج ضمن التصميم، ويحتاج إلى بناء نماذج إدخال واعتماد وحفظ آمن.</p>`)}
-else if(m.includes('كتب')||m.includes('مناهج')||m.includes('مكتبة')){html=panel('مكتبة الكتب والمناهج',`<label>المرحلة</label><select>${stageOptions()}</select><label>الصف</label><select>${gradeOptions()}</select><p class="muted">تضاف روابط الكتب المعتمدة عند تجهيز مكتبة المناهج.</p>`)}
-else if(m.includes('طلاب')||m.includes('أبنائي')||m.includes('ملفي الدراسي')){html=panel(m,table(['الرقم','اسم الطالب','المدرسة','الصف'],db.students.map(s=>[s.id,esc(s.name),esc(db.schools.find(x=>x.id===s.schoolId)?.name||''),s.grade])))}
-else{html=panel(m,`<p class="muted">هذا القسم موجود ضمن الهيكل العام، وتحتاج وظائفه التفصيلية إلى تطوير وربط بخادم مركزي.</p>`)}
-$('content').innerHTML=html;
-$('permissionNote').textContent='ملاحظة الصلاحيات: هذه الواجهة لا تطبق حماية حقيقية بين الجهات. يجب تنفيذ التحقق من الصلاحيات على الخادم قبل الاستخدام الرسمي.';
-}
-function schoolTable(){return table(['المدرسة','العنوان','المراحل','المدير','رمز المدير'],db.schools.map(s=>[esc(s.name),esc(s.address),esc(s.stages.join('، ')),esc(s.director),s.principalCode]))}
-function addSchool(){
-let name=val('schoolName'),address=val('schoolAddress'),director=val('schoolDirector'),sel=$('schoolStages'),stages=[...sel.selectedOptions].map(o=>o.value);
-if(!name||!address||!director||!stages.length){alert('أكمل بيانات المدرسة واختر مرحلة واحدة على الأقل.');return}
-let code='SCH-'+String(303+db.schools.length-2).padStart(3,'0');db.schools.push({id:'S'+Date.now(),name,address,director,stages,principalCode:code});save();render();alert('تمت إضافة المدرسة. رمز المدير التجريبي: '+code);
-}
-function addTeacher(){
-let name=val('teacherName'),subject=val('teacherSubject');if(!name||!subject){alert('أدخل اسم المعلم والمادة.');return}
-let t={id:'T'+Date.now(),code:'TCH-'+String(101+db.teachers.length).padStart(3,'0'),name,subject,stage:val('teacherStage'),grade:val('teacherGrade'),division:val('teacherDivision'),schoolId:school().id};
-db.teachers.push(t);save();render();alert('تم إنشاء حساب المعلم التجريبي. رمز الدخول: '+t.code);
-}
-function addStudent(){
-let name=val('studentName'),t=db.teachers.find(x=>x.id===current.teacherId);if(!name||!t)return;
-db.students.push({id:'STU-'+String(db.students.length+1).padStart(3,'0'),name,teacherId:t.id,schoolId:t.schoolId,stage:t.stage,grade:t.grade,division:t.division});save();render();alert('تمت إضافة الطالب إلى سجل المعلم على هذا الجهاز.');
-}
-makeLogin();chooseRole('ministry');
-</script>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>واجهة مداد الوطني لمدارس البطمة</h1>
+        <p>نظام إدارة التعليم — المدارس، المعلمون، الطلاب، أولياء الأمور، الحضور، والأداء الأكاديمي</p>
+      </div>
+      <div class="nav-tabs" id="viewTabs">
+        <button class="active" data-src="dashboard-school.png">لوحة المدرسة</button>
+        <button data-src="dashboard-wide.png">العرض الواسع</button>
+        <button data-src="dashboard-mobile.png">نسخة الهاتف</button>
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <img id="mainPreview" src="dashboard-school.png" alt="واجهة مداد الوطني لمدارس البطمة" />
+      <div id="imgFallback" class="fallback-box">
+        تعذّر تحميل الصورة الحالية من المستودع. يتم عرض الواجهة النصية والبيانات الأساسية بنجاح.
+      </div>
+      <p id="captionText">المعاينة الحالية: dashboard-school.png</p>
+    </section>
+
+    <section class="grid">
+      <div class="stat">
+        <div class="label">الصلاحيات</div>
+        <div class="value">قائمة على الأدوار</div>
+      </div>
+      <div class="stat">
+        <div class="label">المتابعة اليومية</div>
+        <div class="value">الحضور والمراسلات</div>
+      </div>
+      <div class="stat">
+        <div class="label">التوافق</div>
+        <div class="value">RTL / هاتف وشاشة</div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery"></section>
+  </div>
+
+  <script>
+    const images = [
+      { file: "dashboard-school.png", label: "لوحة المدرسة" },
+      { file: "dashboard-wide.png", label: "لوحة واسعة" },
+      { file: "dashboard-mobile.png", label: "لوحة الهاتف" },
+      { file: "reference-01.png", label: "مرجع 01" },
+      { file: "reference-02.png", label: "مرجع 02" },
+      { file: "reference-03.png", label: "مرجع 03" },
+      { file: "reference-04.png", label: "مرجع 04" },
+      { file: "reference-05.png", label: "مرجع 05" }
+    ];
+
+    const mainPreview = document.getElementById("mainPreview");
+    const fallbackBox = document.getElementById("imgFallback");
+    const captionText = document.getElementById("captionText");
+    const gallery = document.getElementById("gallery");
+    const tabs = document.querySelectorAll("#viewTabs button");
+
+    let retryIndex = 0;
+
+    function setPreview(file, label) {
+      retryIndex = 0;
+      fallbackBox.style.display = "none";
+      mainPreview.style.display = "block";
+      mainPreview.src = file;
+      mainPreview.alt = label || file;
+      captionText.textContent = "المعاينة الحالية: " + file;
+
+      tabs.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.src === file);
+      });
+    }
+
+    mainPreview.addEventListener("error", () => {
+      retryIndex += 1;
+      if (retryIndex < images.length) {
+        const nextFile = images[retryIndex].file;
+        mainPreview.src = nextFile;
+        captionText.textContent = "تم التحويل تلقائياً إلى: " + nextFile;
+      } else {
+        mainPreview.style.display = "none";
+        fallbackBox.style.display = "block";
+      }
+    });
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => setPreview(btn.dataset.src, btn.textContent));
+    });
+
+    images.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "thumb";
+      card.innerHTML = `<img src="${item.file}" alt="${item.label}" loading="lazy" /><span>${item.label}</span>`;
+      const thumbImg = card.querySelector("img");
+      thumbImg.addEventListener("error", () => {
+        card.style.display = "none";
+      });
+      card.addEventListener("click", () => setPreview(item.file, item.label));
+      gallery.appendChild(card);
+    });
+  </script>
 </body>
 </html>
