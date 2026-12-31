@@ -2,313 +2,122 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#082d62">
-<title>مدارس البطمة</title>
-<link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#082d62">
+  <title>مدارس البطمة | نبع العلم</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
 </head>
-
 <body>
 
 <header class="topbar">
-  <div class="toprow">
-    <div class="identity">
-      <div class="emblem">🏫</div>
-      <div>
-        <h1>مدارس البطمة</h1>
-        <small>منظومة الإدارة التعليمية</small>
-      </div>
-    </div>
-    <div class="clock">
-      <div id="date"></div>
-      <div id="time"></div>
+  <div class="brand">
+    <div class="brand-mark">م</div>
+    <div>
+      <h1>مدارس البطمة</h1>
+      <p>معاً نصنع جيلاً مبدعاً</p>
     </div>
   </div>
+  <div class="school-label">نظام الإدارة التعليمية المدرسية</div>
 </header>
 
 <main class="container">
 
   <section class="schools">
+    <article class="school-card">
+      <span class="school-flag">🇸🇾</span>
+      <h2>مدرسة البراء بن عازب</h2>
+      <p>في كل طالب معلّم</p>
+      <button onclick="chooseSchool('البراء بن عازب')">دخول المدرسة</button>
+    </article>
 
-    <div class="school">
-      <div class="school-icon">🏫</div>
-      <div>
-        <h2>مدرسة البراء بن عازب</h2>
-        <p>الإدارة والهيئة التعليمية والطلاب</p>
-        <button onclick="chooseSchool('مدرسة البراء بن عازب')">دخول المدرسة</button>
-      </div>
-    </div>
-
-    <div class="school">
-      <div class="school-icon">📚</div>
-      <div>
-        <h2>مدرسة نبع العلم</h2>
-        <p>الإدارة والهيئة التعليمية والطلاب</p>
-        <button onclick="chooseSchool('مدرسة نبع العلم')">دخول المدرسة</button>
-      </div>
-    </div>
-
+    <article class="school-card">
+      <span class="school-flag">🇸🇾</span>
+      <h2>مدرسة نبع العلم</h2>
+      <p>معاً نحو التميز والإبداع</p>
+      <button onclick="chooseSchool('نبع العلم')">دخول المدرسة</button>
+    </article>
   </section>
 
   <section class="hero">
-    <div class="hero-content">
-      <h2>مدارس البطمة</h2>
-      <div class="goldline"></div>
-      <p>معاً نصنع جيلاً مبدعاً<br>في كل طالب معلّم</p>
+    <div>
+      <span class="hero-tag">منظومة تعليمية متكاملة</span>
+      <h2>أهلاً بكم في مدارس البطمة</h2>
+      <p>بيئة تعليمية تجمع الإدارة والمعلمين والطلاب وأولياء الأمور.</p>
     </div>
+    <div class="hero-symbol">✦</div>
   </section>
 
   <section class="dashboard">
-
-    <div class="panel">
-      <h3 class="panel-title">بوابات المدرسة</h3>
-
-      <div class="roles">
-
-        <button class="role" onclick="chooseRole('مديرة المدرسة')">
-          <div class="circle">👩‍💼</div>
-          <strong>مديرة المدرسة</strong>
-        </button>
-
-        <button class="role" onclick="chooseRole('المعلمة')">
-          <div class="circle">👩‍🏫</div>
-          <strong>المعلمة</strong>
-        </button>
-
-        <button class="role" onclick="chooseRole('أصدقاء المدرسة')">
-          <div class="circle">🤝</div>
-          <strong>أصدقاء المدرسة</strong>
-        </button>
-
-        <button class="role" onclick="chooseRole('ولي الأمر')">
-          <div class="circle">👨‍👩‍👦</div>
-          <strong>ولي الأمر</strong>
-        </button>
-
-      </div>
+    <div class="section-heading">
+      <h2>بوابات المدرسة</h2>
+      <p>اختر بوابتك للدخول</p>
     </div>
 
-    <div class="panel">
-      <h3 class="panel-title">الإعلانات والوسائط</h3>
-
-      <div class="media-stack">
-        <div class="ad">
-          📢 الإعلانات والأخبار المدرسية
-          <br>
-          مساحة مخصصة لإعلانات المدرسة
-        </div>
-
-        <div class="video">
-          ▶
-          <small>نافذة الفيديو والأنشطة المدرسية</small>
-        </div>
-      </div>
-    </div>
-
-  </section>
-
-  <section class="metrics">
-
-    <div class="metric">
-      <span>👨‍🎓</span>
-      <strong>عدد الطلاب</strong>
-      <small>حسب بيانات المدرسة</small>
-    </div>
-
-    <div class="metric">
-      <span>🌤️</span>
-      <strong>الطقس</strong>
-      <small>حسب موقع المدرسة</small>
-    </div>
-
-    <div class="metric">
-      <span>🕌</span>
-      <strong>مواقيت الصلاة</strong>
-      <small>حسب موقع المدرسة</small>
-    </div>
-
-    <div class="metric">
-      <span>📅</span>
-      <strong>الأنشطة</strong>
-      <small>أخبار ومواعيد المدرسة</small>
-    </div>
-
-  </section>
-
-  <section class="section">
-    <h3 class="panel-title">🏆 المتفوقون</h3>
-
-    <div class="achievers">
-
-      <div class="person">
-        <div class="photo">🏅</div>
-        <strong>المتفوق الأول</strong>
-        <small>اسم الطالب</small>
-      </div>
-
-      <div class="person">
-        <div class="photo">⭐</div>
-        <strong>المتفوق الثاني</strong>
-        <small>اسم الطالب</small>
-      </div>
-
-      <div class="person">
-        <div class="photo">🏆</div>
-        <strong>المتفوق الثالث</strong>
-        <small>اسم الطالب</small>
-      </div>
-
-      <div class="person">
-        <div class="photo">🌟</div>
-        <strong>المتفوق الرابع</strong>
-        <small>اسم الطالب</small>
-      </div>
-
-      <div class="person">
-        <div class="photo">🎖️</div>
-        <strong>المتفوق الخامس</strong>
-        <small>اسم الطالب</small>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="login" id="login">
-
-    <h3 id="loginTitle">تسجيل الدخول</h3>
-
-    <form id="loginForm">
-
-      <label for="username">اسم المستخدم</label>
-      <input id="username" autocomplete="username" required>
-
-      <label for="password">كلمة المرور</label>
-      <input id="password" type="password"
-        autocomplete="current-password" required>
-
-      <button id="loginButton" type="submit">
-        دخول الحساب
+    <div class="roles">
+      <button class="role-card" onclick="chooseRole('principal')">
+        <span>👩‍💼</span>
+        <strong>مديرة المدرسة</strong>
       </button>
 
+      <button class="role-card" onclick="chooseRole('teacher')">
+        <span>👩‍🏫</span>
+        <strong>المعلمة</strong>
+      </button>
+
+      <button class="role-card" onclick="chooseRole('friend')">
+        <span>🤝</span>
+        <strong>أصدقاء المدرسة</strong>
+      </button>
+
+      <button class="role-card" onclick="chooseRole('parent')">
+        <span>👨‍👩‍👧</span>
+        <strong>ولي الأمر</strong>
+      </button>
+    </div>
+  </section>
+
+  <section class="information-grid">
+    <article class="info-card">
+      <h3>إعلانات المدرسة</h3>
+      <p>مساحة مخصصة لأخبار المدرسة وإعلاناتها.</p>
+    </article>
+
+    <article class="info-card">
+      <h3>الأنشطة والفيديو</h3>
+      <p>مساحة لعرض أنشطة المدرسة ومقاطع الفيديو.</p>
+    </article>
+
+    <article class="info-card">
+      <h3>المتفوقون</h3>
+      <p>مساحة لعرض إنجازات الطلاب المتميزين.</p>
+    </article>
+  </section>
+
+  <section class="login-section" id="loginSection" hidden>
+    <h2>تسجيل الدخول</h2>
+    <p id="loginSchool">مدارس البطمة</p>
+
+    <form id="loginForm">
+      <label for="username">اسم المستخدم</label>
+      <input id="username" name="username" autocomplete="username" required>
+
+      <label for="password">كلمة المرور</label>
+      <input id="password" name="password" type="password"
+        autocomplete="current-password" required>
+
+      <button type="submit">دخول</button>
+      <p id="loginMessage" role="status"></p>
     </form>
-
-    <p id="message" role="status"></p>
-
   </section>
 
 </main>
 
 <footer>
-  <strong>مدارس البطمة</strong>
-  <br>
-  منظومة تعليمية متكاملة
-  <br>
-  Al-Batma Schools
+  <p>مدارس البطمة © 2026</p>
+  <p>في كل طالب معلّم</p>
 </footer>
-
-<script>
-'use strict';
-
-let schoolName = '';
-
-function clock() {
-  const now = new Date();
-
-  document.getElementById('date').textContent =
-    now.toLocaleDateString('ar', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-
-  document.getElementById('time').textContent =
-    now.toLocaleTimeString('ar', {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit'
-    });
-}
-
-clock();
-setInterval(clock, 1000);
-
-function chooseSchool(name) {
-  schoolName = name;
-
-  document.getElementById('loginTitle').textContent =
-    'تسجيل الدخول - ' + name;
-
-  document.getElementById('login').scrollIntoView({
-    behavior: 'smooth'
-  });
-}
-
-function chooseRole(role) {
-  document.getElementById('loginTitle').textContent =
-    role + (schoolName ? ' - ' + schoolName : '');
-
-  document.getElementById('login').scrollIntoView({
-    behavior: 'smooth'
-  });
-}
-
-document.getElementById('loginForm').addEventListener(
-  'submit',
-  async function(event) {
-
-    event.preventDefault();
-
-    const message = document.getElementById('message');
-    const button = document.getElementById('loginButton');
-
-    const username =
-      document.getElementById('username').value.trim();
-
-    const password =
-      document.getElementById('password').value;
-
-    button.disabled = true;
-    message.textContent = 'جارٍ التحقق من الحساب...';
-
-    try {
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          username,
-          password
-        })
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.error || 'تعذر تسجيل الدخول'
-        );
-      }
-
-      window.schoolSession = {
-        token: result.token,
-        user: result.user
-      };
-
-      message.textContent =
-        'تم تسجيل الدخول بنجاح: ' + result.user.fullName;
-
-    } catch (error) {
-      message.textContent = error.message;
-
-    } finally {
-      button.disabled = false;
-    }
-  }
-);
-</script>
 
 </body>
 </html>
