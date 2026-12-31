@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082b63"><title>مِداد الوطنية | المنظومة الوطنية للإدارة التربوية والتعليمية</title>
+<style>
+:root{--g:#082b63;--g2:#0d438c;--deep:#061d48;--gold:#e8b83f;--bg:#f3f6fb;--ink:#142b4d;--muted:#718096;--line:#dce4ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+button,input,select,textarea{font-family:inherit}
+header{background:linear-gradient(115deg,#061d48,#0d438c);color:#fff;padding:14px max(14px,calc((100% - 1120px)/2));box-shadow:0 3px 12px #002b1e20}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:#082b63;font-weight:bold;font-size:23px}.brand h1{font-size:19px;margin:0 0 4px}.brand p{font-size:10px;color:#dce8fa;margin:0;line-height:1.7}
+.topline{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:12px}.pill{border:1px solid #ffffff25;background:#082b63;color:#e7f3ed;border-radius:18px;padding:7px 10px;font-size:10px}.pill.gold{background:#fff2c4;color:#725817;border-color:#e8d58c}
+nav{display:flex;gap:5px;overflow:auto;background:var(--deep);padding:8px max(8px,calc((100% - 1120px)/2));position:sticky;top:0;z-index:3}nav button{border:0;background:transparent;color:#e9f3ee;padding:10px 12px;border-radius:8px;white-space:nowrap;font-size:11px;font-weight:bold}nav button.active{background:#0d438c}
+main{max-width:1120px;margin:18px auto;padding:0 13px}.hidden{display:none!important}
+.login{max-width:700px;margin:24px auto;background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 25px #123b2510}.login h2{text-align:center;margin:5px 0 7px;color:#082b63}.sub{text-align:center;color:var(--muted);font-size:11px;line-height:1.8}
+.rolegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}.role{border:1px solid #d9e3f1;background:#f8faff;border-radius:11px;padding:11px 5px;color:#173b68;font-size:11px;font-weight:bold;min-height:65px}.role.selected{border:2px solid #c89a2d;background:#fff6dc}.loginbox{background:#f5f8ff;border:1px solid #d9e3f1;border-radius:13px;padding:14px}.loginbox label,.field label{display:block;font-size:11px;margin-bottom:6px;color:#405779}.loginbox input,.field input,.field select,.field textarea,.filter input,.filter select{width:100%;padding:11px;border:1px solid #d8e5de;border-radius:8px;background:white;font-size:12px;color:var(--ink)}.loginbox button,.btn{border:0;background:var(--g2);color:white;border-radius:8px;padding:11px 14px;font-size:11px;font-weight:bold}.loginbox button{width:100%;margin-top:10px}.codes{margin-top:13px;border:1px solid #eee0a8;background:#fffdf2;border-radius:12px;padding:12px}.codes h3{font-size:12px;margin:0 0 9px;color:#725817}.codegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.codeitem{background:white;border:1px solid #eee4bc;border-radius:9px;padding:9px;font-size:10px}.codeitem b{display:block;margin-bottom:6px}.codeitem span{display:block;background:#f1f4f5;padding:6px;border-radius:5px;text-align:center;font-family:monospace;font-size:12px}.codeitem button{width:100%;margin-top:6px;padding:7px}
+.pagehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.pagehead h2{font-size:20px;color:#082b63;margin:0}.pagehead p{font-size:11px;color:var(--muted);margin:6px 0}.scope{background:#fff5d6;border:1px solid #eddfa8;color:#755e1b;border-radius:20px;padding:8px 11px;font-size:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:13px}.stat span{font-size:10px;color:var(--muted)}.stat b{display:block;font-size:22px;color:#082b63;margin-top:7px}.stat:nth-child(2){background:#edf3ff}.stat:nth-child(3){background:#fffdf1}.stat:nth-child(4){background:#f2f6ff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}.panel h3{font-size:13px;color:#082b63;margin:0 0 11px}.muted{font-size:11px;color:var(--muted);line-height:1.9}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.action{border:1px solid #dcebe3;background:#f8faff;border-radius:9px;padding:11px;text-align:right;color:#173b68;font-size:11px;font-weight:bold;min-height:59px}.action small{display:block;color:#84928b;font-size:9px;font-weight:normal;margin-top:5px}
+table{width:100%;border-collapse:collapse;font-size:10px}th{background:#082b63;color:white;text-align:right;padding:10px 7px}td{padding:9px 7px;border-bottom:1px solid #edf1ee;vertical-align:top}tr:last-child td{border:0}.status{display:inline-block;background:#e4f7ed;color:#0b6b4d;border-radius:20px;padding:4px 7px;font-size:9px}.warn{background:#fff5d9;color:#8b6410}.bad{background:#fff0ef;color:#a43b3b}
+.filter{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:9px}.field{margin:9px 0}.field textarea{min-height:75px}.btn.light{background:#f7faf8;color:#315b48;border:1px solid #d9e5de}.btnrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.notice{background:#fff9e8;border:1px solid #f0e0a9;border-radius:10px;padding:11px;margin-top:12px;font-size:10px;line-height:1.9;color:#76601f}.foot{text-align:center;color:#9aa49f;font-size:10px;padding:18px}
+@media(max-width:650px){.rolegrid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.filter{grid-template-columns:1fr}.pagehead h2{font-size:17px}.login{margin:14px 8px;padding:15px}.codegrid{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">م</div><div><h1>مِداد الوطنية</h1><p>المنظومة الوطنية للإدارة التربوية والتعليمية في سوريا<br>منظومة واحدة… لمستقبل التعليم</p></div></div><div class="topline"><span class="pill gold" id="headerScope">بوابة الدخول الموحد</span><span class="pill" id="headerUser">اختر المسمى الوظيفي لتسجيل الدخول</span><button class="pill" id="logout" style="display:none;background:#082b63;color:white;border:1px solid #ffffff35">تسجيل الخروج ↩</button></div></header>
+<nav id="nav" class="hidden"></nav>
+<main>
+<section id="login" class="login">
+<h2>تسجيل الدخول إلى مِداد</h2><div class="sub">اختر المسمى الوظيفي، ثم أدخل رمز الدخول المخصص لحسابك.<br>تتغير لوحة العمل بحسب الصفة والموقع والاختصاص والصلاحيات.</div>
+<div class="rolegrid" id="roleGrid"></div>
+<div class="loginbox"><label id="codeLabel">رمز الدخول الخاص</label><input id="pin" placeholder="أدخل رمز الدخول هنا" autocomplete="off"><button onclick="login()">دخول آمن إلى البوابة</button><div id="loginError" style="color:#a33;font-size:10px;margin-top:7px"></div></div>
+<div class="codes"><h3>الرموز التجريبية للمعاينة – اضغط لتعبئة الرمز</h3><div class="codegrid" id="codeGrid"></div></div>
+<div class="notice">هذه نسخة عرض تجريبية. الرموز الظاهرة ليست كلمات مرور إنتاجية ولا توفر حماية فعلية. يجب إنشاء حسابات فردية والتحقق منها على خادم آمن قبل الاستخدام الحقيقي.</div>
+</section>
+<section id="app" class="hidden">
+<div class="pagehead"><div><h2 id="pageTitle">لوحة مِداد</h2><p id="pageDesc">متابعة الأعمال بحسب الصلاحيات</p></div><span class="scope" id="scopeLabel"></span></div>
+<div id="content"></div>
+<div class="notice" id="permissionNote"></div>
+</section>
+</main><div class="foot">مِداد الوطنية – نموذج موحد للواجهات والصلاحيات</div>
+<script>
+const roles=[
+{id:'ministry',name:'الوزارة / المدير العام',code:'ADMIN-2026',icon:'🏛',scope:'الجمهورية العربية السورية'},
+{id:'directorate',name:'مديرية التربية',code:'DIR-101',icon:'▤',scope:'المحافظة / مديرية التربية'},
+{id:'complex',name:'مسؤول المجمع التربوي',code:'CMP-201',icon:'🏫',scope:'المجمع التربوي'},
+{id:'principal',name:'مدير المدرسة',code:'SCH-301',icon:'▣',scope:'المدرسة'},
+{id:'guidance',name:'مسؤول التوجيه',code:'GUID-301',icon:'♟',scope:'الاختصاص والمدارس المكلف بها'},
+{id:'teacher',name:'المعلم / المعلمة',code:'TCH-101',icon:'👩‍🏫',scope:'المدرسة والصفوف المسندة'},
+{id:'parent',name:'ولي أمر الطالب',code:'PAR-701',icon:'👨‍👩‍👧',scope:'الأبناء المرتبطون بالحساب'},
+{id:'student',name:'الطالب',code:'STU-001',icon:'🎓',scope:'ملف الطالب الشخصي'}
+];
+const menus={
+ministry:['الرئيسية','المحافظات والمديريات','المجمعات والمدارس','الموارد والكادر','الطلاب والإحصاءات','الحضور والغياب','الاختبارات والنتائج','المكتبة والمناهج','الأخبار والتعاميم','المبادرات والتبرعات','النقل الإلكتروني','التقارير والإحصاءات','الشكاوى والدعم','الأرشيف والتدقيق','الأمن والصلاحيات'],
+directorate:['الرئيسية','المجمعات والمدارس','الكادر التعليمي','الطلاب والتسجيل','الحضور والغياب','الاختبارات والنتائج','المكتبة والمناهج','الأخبار والتعاميم','المبادرات والتبرعات','النقل الإلكتروني','التقارير والإحصاءات','الشكاوى والدعم','الأرشيف'],
+complex:['الرئيسية','المدارس التابعة','الكادر التعليمي','الطلاب والصفوف','الحضور والغياب','الاختبارات والنتائج','الكتب والمناهج','التقارير والاحتياجات','الأخبار والتعاميم'],
+principal:['الرئيسية','بطاقة المدرسة','الكادر والمعلمون','الطلاب والصفوف والشعب','دوام المعلمين','الاختبارات والنتائج','الكتب والمناهج','أولياء الأمور','التعاميم والأخبار','الطلبات والشكاوى','التقارير'],
+guidance:['الرئيسية','المدارس المكلف بها','المعلمون والاختصاص','الزيارات التوجيهية','خطط الدعم والتحسين','تقارير الاختصاص','التعاميم والموارد'],
+teacher:['الرئيسية','جدولي وصفوفي','سجل الطلاب','تسجيل غياب الطلاب','الاختبارات والدرجات','الواجبات والأنشطة','الكتب والمناهج','التواصل والتعاميم'],
+parent:['الرئيسية','أبنائي','الحضور والغياب','النتائج والتقارير','الكتب والمناهج','التعاميم والأخبار','الطلبات والتواصل'],
+student:['الرئيسية','ملفي الدراسي','جدولي الدراسي','الحضور والغياب','درجاتي ونتائجي','الواجبات والأنشطة','الكتب والمناهج','الأخبار والتعاميم']
+};
+let selected='ministry',current=null,activeMenu='الرئيسية';
+const STORE_KEY='midad_pilot_data_v1';
+function loadData(){try{const d=JSON.parse(localStorage.getItem(STORE_KEY));if(d&&Array.isArray(d.schools))return d}catch(e){}return {schools:[
+{id:'SCH-NABA',name:'مدرسة نبع العلم',address:'قرية البطمة',stages:['ابتدائي'],director:'رائد الصطوف',principalCode:'SCH-301'},
+{id:'SCH-BARAA',name:'مدرسة البراء بن عازب',address:'قرية البطمة',stages:['أساسي','ثانوي'],director:'حميدة الهباد',principalCode:'SCH-302'}
+],teachers:[],students:[],classes:[]}}
+let db=loadData();
+function saveData(){try{localStorage.setItem(STORE_KEY,JSON.stringify(db));return true}catch(e){alert('تعذر الحفظ في هذا المتصفح.');return false}}
+function makeCode(prefix,n){return prefix+'-'+String(n).padStart(3,'0')}
+function schoolForCurrent(){return db.schools.find(x=>x.id===current?.schoolId)||db.schools[0]}
+function schoolOptions(){return db.schools.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}
+function stageOptions(){return ['ابتدائي','أساسي','ثانوي','مهني','شرعي'].map(x=>`<option>${x}</option>`).join('')}
+function gradeOptions(){return ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر'].map(x=>`<option>${x}</option>`).join('')}
+function divisionOptions(){return ['أ','ب','ج','د','هـ','و','ز','ح'].map(x=>`<option>${x}</option>`).join('')}
+function safeVal(id){return $(id)?.value?.trim()||''}
+
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function makeLogin(){
+ $('roleGrid').innerHTML=roles.map(r=>`<button class="role ${r.id===selected?'selected':''}" onclick="chooseRole('${r.id}')">${r.icon}<br>${r.name}</button>`).join('');
+ $('codeGrid').innerHTML=roles.map(r=>`<div class="codeitem"><b>${r.name}</b><span>${r.code}</span><button class="btn" onclick="chooseRole('${r.id}');$('pin').value='${r.code}'">تعبئة الرمز</button></div>`).join('');
+}
+function chooseRole(id){selected=id;let r=roles.find(x=>x.id===id);$('codeLabel').textContent='رمز الدخول – '+r.name;makeLogin();$('loginError').textContent=''}
+function login(){let r=roles.find(x=>x.id===selected),code=$('pin').value.trim(),extra={};
+ if(selected==='principal'){let school=db.schools.find(x=>x.principalCode===code);if(!school&&code==='SCH-301')school=db.schools[0];if(school)extra={schoolId:school.id,personName:school.director};else{ $('loginError').textContent='رمز مدير المدرسة غير معروف. راجع رمز المدرسة لدى مسؤول المجمع.';return}}
+ else if(selected==='teacher'){let teacher=db.teachers.find(x=>x.code===code);if(teacher)extra={schoolId:teacher.schoolId,teacherId:teacher.id,personName:teacher.name};else if(code!==r.code){$('loginError').textContent='رمز المعلم غير صحيح أو لم ينشئ المدير حسابك بعد.';return}}
+ else if(code!==r.code){$('loginError').textContent='رمز تجريبي غير صحيح. اختر الصفة واستخدم الرمز المعروض.';return}
+ current={...r,...extra,code};activeMenu='الرئيسية';$('login').classList.add('hidden');$('app').classList.remove('hidden');$('nav').classList.remove('hidden');$('logout').style.display='inline-block';$('headerScope').textContent=extra.schoolId?(db.schools.find(x=>x.id===extra.schoolId)?.name||r.scope):r.scope;$('headerUser').textContent=(extra.personName||r.name)+' · '+code;buildNav();render()}
+function logout(){$('app').classList.add('hidden');$('nav').classList.add('hidden');$('login').classList.remove('hidden');$('logout').style.display='none';$('pin').value='';current=null;$('headerScope').textContent='بوابة الدخول الموحد';$('headerUser').textContent='اختر المسمى الوظيفي لتسجيل الدخول'}
+$('logout').onclick=logout;
+function buildNav(){$('nav').innerHTML=menus[current.id].map(m=>`<button class="${m===activeMenu?'active':''}" onclick="go('${m.replace(/'/g,"\\'")}')">${m}</button>`).join('')}
+function go(m){activeMenu=m;buildNav();render()}
+function stat(l,v){return `<div class="stat"><span>${l}</span><b>${v}</b></div>`}
+function panel(t,b){return `<section class="panel"><h3>${t}</h3>${b}</section>`}
+function tbl(h,rows){return `<div style="overflow:auto"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function action(t,d){return `<button class="action" onclick="alert('هذه وظيفة تجريبية. تُفعّل عند ربط قاعدة البيانات والخدمات.')">${t}<small>${d}</small></button>`}
+function formPanel(title,fields,btn='حفظ الطلب'){return panel(title,fields+`<div class="btnrow"><button class="btn" onclick="alert('تم حفظ نموذج تجريبي محلياً في واجهة العرض فقط؛ لم يتم الإرسال إلى خادم.')">${btn}</button></div>`)}
+function render(){
+ const role=current.id,m=activeMenu;let title=m==='الرئيسية'?'لوحة '+current.name:m,desc='نطاق العرض: '+current.scope,html='';
+ $('pageTitle').textContent=title;$('pageDesc').textContent=desc;$('scopeLabel').textContent='الصلاحية: '+current.scope;
+ if(m==='الرئيسية'){
+ let counts=role==='ministry'?['14','98','1.2 مليون','92%']:role==='directorate'?['6','42','18,500','89%']:role==='complex'?['4','86','1,248','3 / 4']:role==='principal'?['1','24','620','96%']:role==='guidance'?['8','31','12','5']:role==='teacher'?['5','132','4','3']:role==='parent'?['2','2','1','3']:['الرابع','6','93%','2'];
+ let labels=role==='ministry'?['مديريات التربية','المجمعات','الطلاب المسجلون','اكتمال سجلات الدوام']:role==='directorate'?['المجمعات','المدارس','الطلاب','اكتمال الدوام']:role==='complex'?['المدارس التابعة','الكادر','الطلاب','سجلات اليوم']:role==='principal'?['المدارس','الكادر','الطلاب','اكتمال الدوام']:role==='guidance'?['المدارس المكلف بها','المعلمون','الزيارات هذا الشهر','خطط التحسين']:role==='teacher'?['الصفوف المسندة','الطلاب','حصص اليوم','واجبات نشطة']:role==='parent'?['الأبناء','حاضرون اليوم','إشعارات جديدة','تقارير متاحة']:['صفي','واجباتي','معدل الفصل','إشعارات'];
+ html='<div class="stats">'+counts.map((v,i)=>stat(labels[i],v)).join('')+'</div><div class="grid">';
+ if(['ministry','directorate','complex'].includes(role)){
+ html+=panel('الإدارة والنطاق التعليمي',`<div class="actions">${action('إدارة الوحدات التعليمية','المحافظات والمديريات والمجمعات والمدارس')}${action('متابعة الكادر والموارد','الملاك والاختصاصات والشواغر')}${action('السجل الطلابي','التسجيل والنقل والصفوف والشعب')}${action('التقارير والإحصاءات','مؤشرات مجمعة بحسب النطاق')}</div>`);
+ html+=panel('المتابعة التعليمية',`<div class="actions">${action('الحضور والغياب','اكتمال سجلات الدوام')}${action('الاختبارات والنتائج','مراحل إدخال الدرجات واعتمادها')}${action('المكتبة والمناهج','جميع المراحل والاختصاصات')}${action('التعاميم والأخبار','نشر وتعميم القرارات')}</div>`);
+ }else if(role==='principal'){
+ html+=panel('إدارة المدرسة',`<div class="actions">${action('تحديث بطاقة المدرسة','العنوان والبيانات والمراحل')}${action('إدارة الكادر','المعلمون والاختصاصات والأنصبة')}${action('الطلاب والصفوف','السجل والشعب والتوزيع')}${action('اعتماد غياب المعلمين','مبرر أو غير مبرر مع السبب')}</div>`);
+ html+=panel('التعليم والمتابعة',`<div class="actions">${action('النتائج والاختبارات','متابعة إدخال الدرجات')}${action('الكتب والمناهج','تنزيل حسب الصف والمادة')}${action('أولياء الأمور','متابعة التواصل والطلبات')}${action('التقارير','رفع تقارير إلى المجمع')}</div>`);
+ }else if(role==='guidance'){
+ html+=panel('مهام التوجيه',`<div class="actions">${action('خطة الزيارات','جدولة الزيارات للمدارس')}${action('سجل الزيارات','الملاحظات والتوصيات')}${action('متابعة المعلمين','ضمن الاختصاص المكلف به')}${action('خطط الدعم','متابعة تنفيذ التحسين')}</div>`);
+ html+=panel('التقارير',`<p class="muted">توثيق الزيارات التوجيهية والتوصيات ورفع تقارير الاختصاص للجهة الإدارية المختصة. لا يطّلع مسؤول التوجيه إلا على المدارس والاختصاصات المسندة إليه.</p>`);
+ }else if(role==='teacher'){
+ html+=panel('مهامي التعليمية',`<div class="actions">${action('تسجيل غياب الطلاب','للصفوف المسندة إليك')}${action('إدخال الدرجات','للمواد والصفوف المسندة')}${action('الواجبات والأنشطة','إضافة ومتابعة')}${action('مكتبة الكتب','حسب الصف والمادة')}</div>`);
+ html+=panel('جدول اليوم',tbl(['الحصة','الصف','المادة','الحالة'],[['الأولى','الرابع الأساسي','اللغة العربية','<span class="status">منجزة</span>'],['الثانية','الرابع الأساسي','اللغة العربية','قادمة'],['الثالثة','السادس الأساسي','اللغة العربية','قادمة']]));
+ }else if(role==='parent'){
+ html+=panel('متابعة الأبناء',tbl(['الطالب','الصف','الدوام اليوم','آخر نتيجة'],[['عمر خالد الحسن','الرابع الأساسي','<span class="status">حاضر</span>','93%'],['ليان محمود سالم','السادس الأساسي','<span class="status warn">لم يحدّث</span>','96%']]));
+ html+=panel('الخدمات المتاحة',`<div class="actions">${action('عرض النتائج','الدرجات والتقارير المعتمدة')}${action('متابعة الغياب','سجل الحضور والغياب')}${action('الكتب المدرسية','تنزيل كتب الأبناء')}${action('إرسال طلب للمدرسة','استفسار أو عذر غياب')}</div>`);
+ }else{
+ html+=panel('ملفي الدراسي',`<div class="stats" style="grid-template-columns:repeat(2,1fr)">${stat('الصف','الرابع الأساسي')+stat('الشعبة','أ')+stat('معدل الفصل','93%')+stat('الغياب','0')}</div>`);
+ html+=panel('مساحتي التعليمية',`<div class="actions">${action('جدولي الدراسي','الحصص والمواد')}${action('درجاتي','الاختبارات والنتائج')}${action('واجباتي','الأنشطة المطلوبة')}${action('كتبي المدرسية','حسب الصف والمادة')}</div>`);
+ }
+ html+=panel('آخر التحديثات',tbl(['الموضوع','التاريخ','الحالة'],[['تعميم متابعة الدوام','2026/11/27','<span class="status">منشور</span>'],['تحديث الكتب والمناهج','2026/11/26','<span class="status">متاح للعرض</span>']]))+'</div>';
+ }else html=renderSection(m,role);
+ $('content').innerHTML=html;
+ $('permissionNote').textContent=permissionText(role);
+}
+function renderSection(m,role){
+ const school=current.schoolId?schoolForCurrent():null;
+ if((m.includes('مدرس')||m.includes('المحافظات')||m.includes('المجمعات')) && role!=='principal' && role!=='teacher'){
+  if(role==='complex'){
+   const rows=db.schools.map(x=>[esc(x.name),esc(x.address),esc(x.stages.join('، ')),esc(x.director),`<span class="status">${esc(x.principalCode)}</span>`]);
+   return panel('إضافة مدرسة جديدة إلى المجمع التربوي',`<p class="muted">أدخل اسم المدرسة وعنوانها ومراحلها واسم مديرها. ينشئ النظام رمز دخول أولياً لمدير المدرسة.</p>
+   <div class="field"><label>اسم المدرسة</label><input id="newSchoolName" placeholder="مثال: مدرسة نبع العلم"></div>
+   <div class="field"><label>العنوان بالتفصيل</label><input id="newSchoolAddress" placeholder="القرية – المنطقة – العنوان"></div>
+   <div class="field"><label>المراحل التعليمية</label><select id="newSchoolStages" multiple size="5">${stageOptions()}</select><small class="muted">يمكن اختيار أكثر من مرحلة بالضغط المطوّل أو باستخدام Ctrl على الحاسوب.</small></div>
+   <div class="field"><label>اسم مدير / مديرة المدرسة</label><input id="newSchoolDirector" placeholder="الاسم الثلاثي"></div>
+   <button class="btn" onclick="addSchool()">إضافة المدرسة وإنشاء حساب المدير</button>
+   <h3 style="margin-top:18px">المدارس التابعة للمجمع</h3>${tbl(['المدرسة','العنوان','المراحل','المدير','رمز المدير'],rows)}
+   <div class="notice">رموز الدخول هنا تجريبية للتطوير فقط. لا تستخدم لحفظ بيانات طلاب حقيقية قبل ربط خادم آمن.</div>`);
+  }
+  const rows=db.schools.map(x=>[esc(x.name),esc(x.address),esc(x.stages.join('، ')),esc(x.director),`<span class="status">${esc(x.principalCode)}</span>`]);
+  return panel(m,tbl(['المدرسة','العنوان','المراحل','المدير','رمز الدخول التجريبي'],rows));
+ }
+ if((m.includes('الكادر')||m.includes('المعلمون')||m.includes('الاختصاص'))&&role==='principal'){
+  const staff=db.teachers.filter(t=>t.schoolId===school?.id);
+  return panel('إضافة معلم وتحديد تكليفه الدراسي',`<p class="muted">مدير المدرسة يضيف المعلم ويحدد له المرحلة والصف والشعبة والمادة. يمكن إضافة أكثر من معلم للصف نفسه، كما يمكن إنشاء شعب متعددة للصف الواحد.</p>
+  <div class="field"><label>اسم المعلم / المعلمة</label><input id="newTeacherName" placeholder="الاسم الثلاثي"></div>
+  <div class="field"><label>الاختصاص / المادة</label><input id="newTeacherSubject" placeholder="مثال: اللغة العربية"></div>
+  <div class="filter"><div class="field"><label>المرحلة</label><select id="newTeacherStage">${stageOptions()}</select></div><div class="field"><label>الصف</label><select id="newTeacherGrade">${gradeOptions()}</select></div><div class="field"><label>الشعبة</label><select id="newTeacherDivision">${divisionOptions()}</select></div></div>
+  <button class="btn" onclick="addTeacher()">إضافة المعلم وإنشاء حسابه</button>
+  <h3 style="margin-top:18px">معلمو المدرسة وتكليفاتهم</h3>${tbl(['رمز الدخول','المعلم','المادة','المرحلة','الصف','الشعبة'],staff.map(t=>[esc(t.code),esc(t.name),esc(t.subject),esc(t.stage),esc(t.grade),esc(t.division)]))}
+  <div class="notice">بعد الإضافة أعطِ المعلم رمز الدخول الظاهر في الجدول. يستطيع الدخول من صفة «المعلم / المعلمة».</div>`);
+ }
+ if((m.includes('الطلاب')||m.includes('سجل الطلاب'))&&role==='teacher'){
+  const teacher=db.teachers.find(t=>t.id===current.teacherId);
+  const students=db.students.filter(st=>st.teacherId===teacher?.id);
+  return panel('إضافة طالب إلى سجلي',`<p class="muted">يضيف المعلم الطلاب إلى الصف والشعبة المسندين إليه: ${teacher?esc(teacher.stage+' – '+teacher.grade+' – الشعبة '+teacher.division):'يرجى الدخول برمز المعلم الذي أنشأه مدير المدرسة'}.</p>
+  <div class="field"><label>اسم الطالب الثلاثي</label><input id="newStudentName" placeholder="اسم الطالب الكامل"></div>
+  <button class="btn" onclick="addStudent()" ${teacher?'':'disabled'}>إضافة الطالب</button>
+  <h3 style="margin-top:18px">طلاب الصف والشعبة</h3>${tbl(['اسم الطالب','المرحلة','الصف','الشعبة','المدرسة'],students.map(st=>[esc(st.name),esc(st.stage),esc(st.grade),esc(st.division),esc(school?.name||'')]))}`);
+ }
+ if((m.includes('المدارس')||m.includes('بطاقة المدرسة'))&&role==='principal')return panel('بطاقة المدرسة',`<p><b>${esc(school?.name||'')}</b></p><p>العنوان: ${esc(school?.address||'غير محدد')}</p><p>المدير/ة: ${esc(school?.director||current.personName||'')}</p><p>المراحل: ${esc((school?.stages||[]).join('، '))}</p>`);
+ if(m.includes('مدرس')||m.includes('المحافظات')||m.includes('المجمعات'))return panel(m,tbl(['المدرسة','العنوان','المراحل','المدير'],db.schools.map(x=>[esc(x.name),esc(x.address),esc(x.stages.join('، ')),esc(x.director)])));
+ if(m.includes('الكادر')||m.includes('المعلمون')||m.includes('الاختصاص')){let a=db.teachers.filter(t=>!school||t.schoolId===school.id);return panel(m,tbl(['الرمز','الاسم','الاختصاص','المرحلة','الصف','الشعبة'],a.map(t=>[esc(t.code),esc(t.name),esc(t.subject),esc(t.stage),esc(t.grade),esc(t.division)])))}
+ if(m.includes('الطلاب')||m.includes('أبنائي')||m.includes('ملفي الدراسي'))return panel(m,tbl(['الرقم','اسم الطالب','المرحلة','الصف','الشعبة'],db.students.map(st=>[esc(st.id),esc(st.name),esc(st.stage),esc(st.grade),esc(st.division)])));
+ if(m.includes('الحضور')||m.includes('الغياب')||m.includes('دوام'))return panel(m,`<p class="muted">تُسجل حالات الغياب المبرر وغير المبرر مع السبب، وتحفظ في سجل المتابعة. مدير المدرسة يعتمد غياب المعلمين، والمعلم يسجل غياب الطلاب. ولي الأمر والطالب يطلعان على السجل المسموح لهما فقط.</p>`);
+ if(m.includes('النتائج')||m.includes('الدرجات')||m.includes('الاختبارات'))return panel(m,`<p class="muted">تُربط الاختبارات والدرجات لاحقاً بسجلات الطلاب والصفوف والشعب.</p>`);
+ if(m.includes('الكتب')||m.includes('المناهج')||m.includes('المكتبة'))return panel('مكتبة الكتب والمناهج',`<div class="filter"><select><option>اختر المرحلة</option>${stageOptions()}</select><select><option>اختر الصف</option>${gradeOptions()}</select><select><option>اختر المادة</option><option>اللغة العربية</option><option>الرياضيات</option><option>العلوم</option><option>اللغة الإنكليزية</option></select></div><p class="muted">تحتاج ملفات الكتب الفعلية إلى ربط مكتبة المناهج المعتمدة.</p>`);
+ if(m.includes('أخبار')||m.includes('تعاميم'))return panel(m,`التعاميم والأخبار بحسب نطاق الصلاحية.`);
+ if(m.includes('نقل'))return formPanel('طلب نقل إلكتروني',`<div class="field"><label>الطالب</label><input placeholder="اسم الطالب أو رقمه"></div><div class="field"><label>المدرسة المطلوبة</label><input placeholder="اسم المدرسة"></div><div class="field"><label>سبب النقل</label><textarea placeholder="سبب الطلب"></textarea></div>`,'إرسال الطلب');
+ if(m.includes('تقارير')||m.includes('إحصاءات'))return panel(m,`تقارير المدارس والكادر والطلاب بحسب الصلاحيات.`);
+ return panel(m,`هذه الوحدة ضمن الهيكل المعتمد للمنظومة، وتُستكمل وظائفها عند ربط قاعدة البيانات والخدمات المركزية.`);
+}
+function addSchool(){const name=safeVal('newSchoolName'),address=safeVal('newSchoolAddress'),director=safeVal('newSchoolDirector'),sel=$('newSchoolStages'),stages=[...sel.selectedOptions].map(o=>o.value);if(!name||!address||!director||!stages.length){alert('يرجى إدخال اسم المدرسة والعنوان والمدير واختيار مرحلة واحدة على الأقل.');return}const n=db.schools.length+301,school={id:'SCH-'+Date.now(),name,address,director,stages,principalCode:makeCode('SCH',n)};db.schools.push(school);saveData();render();alert('تمت إضافة المدرسة. رمز دخول المدير التجريبي: '+school.principalCode)}
+function addTeacher(){const name=safeVal('newTeacherName'),subject=safeVal('newTeacherSubject'),stage=safeVal('newTeacherStage'),grade=safeVal('newTeacherGrade'),division=safeVal('newTeacherDivision'),school=schoolForCurrent();if(!name||!subject||!school){alert('أكمل اسم المعلم والمادة.');return}const n=db.teachers.length+101,t={id:'T-'+Date.now(),code:makeCode('TCH',n),name,subject,stage,grade,division,schoolId:school.id};db.teachers.push(t);saveData();render();alert('تم إنشاء حساب المعلم. رمز الدخول التجريبي: '+t.code)}
+function addStudent(){const name=safeVal('newStudentName'),teacher=db.teachers.find(t=>t.id===current?.teacherId);if(!name||!teacher){alert('تعذر إضافة الطالب. تحقق من اسم الطالب وحساب المعلم.');return}db.students.push({id:makeCode('STU',db.students.length+1),name,teacherId:teacher.id,schoolId:teacher.schoolId,stage:teacher.stage,grade:teacher.grade,division:teacher.division});saveData();render();alert('تمت إضافة الطالب إلى سجل الصف والشعبة.')}
+
+function permissionText(role){
+ const map={
+ ministry:'صلاحية وطنية شاملة للإشراف والسياسات والمؤشرات. لا يُفترض الاطلاع على البيانات الشخصية التفصيلية إلا وفق الصلاحية القانونية والحاجة الوظيفية.',
+ directorate:'تقتصر الصلاحية على المحافظة ومديرياتها ومؤسساتها التابعة، مع رفع التقارير إلى الوزارة.',
+ complex:'تقتصر الصلاحية على المدارس التابعة للمجمع. تُرفع الطلبات والتقارير إلى مديرية التربية.',
+ principal:'تقتصر الصلاحية على المدرسة. مدير المدرسة يعتمد غياب المعلمين ويتابع الكادر والطلاب والنتائج.',
+ guidance:'تقتصر الصلاحية على الاختصاص والمدارس المكلف بها، مع توثيق الزيارات والتوصيات.',
+ teacher:'يُتاح للمعلم الصفوف والمواد المسندة إليه. يسجل غياب الطلاب ودرجاتهم وواجباتهم، ولا يعتمد غياب المعلمين.',
+ parent:'يُتاح لولي الأمر ملف أبنائه المرتبطين به فقط، مع الاطلاع على الحضور والنتائج والكتب والتواصل مع المدرسة.',
+ student:'يُتاح للطالب ملفه الدراسي وجدوله ودرجاته وواجباته وكتبه وتعاميمه المسموح بها فقط.'
+ };return map[role];
+}
+makeLogin();chooseRole('ministry');
+</script></body></html>
