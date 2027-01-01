@@ -1,1 +1,211 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدارس البطمة — نظام مداد الوطني</title>
+  <style>
+    :root {
+      --bg: #0c2d5c;
+      --card: #15417d;
+      --gold: #eab308;
+      --text: #ffffff;
+      --muted: #dbeafe;
+      --border: rgba(255, 255, 255, 0.2);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #081e3e, var(--bg));
+      color: var(--text);
+      font-family: system-ui, Tahoma, Arial, sans-serif;
+      padding: 16px;
+    }
+    .box { max-width: 1040px; margin: 0 auto; }
+    header, .card, .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    h1 { color: var(--gold); font-size: 1.3rem; margin-bottom: 4px; }
+    h2 { color: var(--gold); font-size: 1.05rem; margin-bottom: 8px; }
+    .sub, .card p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .viewer img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #06162e;
+      border-radius: 10px;
+      display: block;
+      margin-top: 10px;
+    }
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .thumb {
+      background: #081e3e;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      color: var(--text);
+      font-size: 0.78rem;
+      cursor: pointer;
+      direction: ltr;
+    }
+    .thumb.active { border-color: var(--gold); color: var(--gold); font-weight: 700; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    select, input, textarea {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #081e3e;
+      color: var(--text);
+      padding: 10px;
+      font-family: inherit;
+    }
+    textarea { min-height: 95px; resize: vertical; }
+    button.main {
+      margin-top: 10px;
+      background: var(--gold);
+      color: #081e3e;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sheet {
+      margin-top: 14px;
+      background: #ffffff;
+      color: #0b2244;
+      border-radius: 12px;
+      padding: 18px;
+      border: 2px solid var(--bg);
+    }
+    .sheet .meta { color: #334155; font-size: 0.9rem; margin: 6px 0 12px; }
+    .sheet .body { white-space: pre-line; margin-bottom: 14px; }
+    .sheet .sig { font-weight: 700; border-top: 1px solid #cbd5e1; padding-top: 10px; font-size: 0.9rem; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      header, .grid, .viewer, .panel > h2, .panel .row, .panel > div:has(label), button.main { display: none; }
+      .panel { border: 0; padding: 0; background: #fff; }
+      .sheet { border: 2px solid #000; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <header>
+      <h1>مدارس البطمة — نظام مداد الوطني</h1>
+      <div class="sub">البطمة — المخرم | متبرع المدرسة: أبو محمد المحيميد | تصميم وإدارة: محمد المحيميد</div>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>مدرسة البراء بن عازب</h2>
+        <p>متابعة الحضور والغياب، الرسائل بين المعلم وولي الأمر، الأنشطة، والإعلانات.</p>
+      </article>
+      <article class="card">
+        <h2>مدرسة نبع العلم</h2>
+        <p>الجداول الدراسية، الملفات والتقارير، متابعة الطلاب، والتنسيق التعليمي.</p>
+      </article>
+    </section>
+
+    <section class="panel viewer">
+      <h2>معرض شاشات المستودع</h2>
+      <div class="sub" id="currentName">reference-01.png</div>
+      <img id="mainImg" src="reference-01.png" alt="واجهة مدارس البطمة" />
+      <div class="thumbs" id="thumbs"></div>
+    </section>
+
+    <section class="panel">
+      <h2>نموذج إعلان مدرسي قابل للطباعة</h2>
+      <div class="row">
+        <div>
+          <label for="schoolSelect">المدرسة</label>
+          <select id="schoolSelect">
+            <option value="مدرسة البراء بن عازب">مدرسة البراء بن عازب</option>
+            <option value="مدرسة نبع العلم">مدرسة نبع العلم</option>
+            <option value="مدرسة البراء بن عازب ومدرسة نبع العلم">كلتا المدرستين</option>
+          </select>
+        </div>
+        <div>
+          <label for="titleInput">عنوان الإعلان</label>
+          <input id="titleInput" type="text" value="تنويه هام لأولياء الأمور والطلاب" />
+        </div>
+      </div>
+      <div>
+        <label for="bodyInput">نص الإعلان</label>
+        <textarea id="bodyInput">يرجى الالتزام بالدوام المدرسي ومراجعة الإدارة بخصوص الجداول والأنشطة الأسبوعية.</textarea>
+      </div>
+      <button type="button" class="main" id="printBtn">طباعة الإعلان</button>
+
+      <div class="sheet">
+        <h3 id="sheetTitle">تنويه هام لأولياء الأمور والطلاب</h3>
+        <div class="meta" id="sheetSchool">الجهة: مدرسة البراء بن عازب — مدارس البطمة</div>
+        <div class="body" id="sheetBody">يرجى الالتزام بالدوام المدرسي ومراجعة الإدارة بخصوص الجداول والأنشطة الأسبوعية.</div>
+        <div class="sig">إدارة مدارس البطمة — تصميم وإدارة: محمد المحيميد</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const files = [
+      "reference-01.png", "reference-02.png", "reference-03.png", "reference-04.png",
+      "reference-05.png", "reference-06.png", "reference-07.png", "reference-08.png",
+      "reference-09.png", "reference-10.png", "reference-11.png", "reference-12.png",
+      "reference-13.jpg", "reference-14.png", "reference-15.png", "reference-16.png",
+      "reference-17.png", "reference-18.jpg", "reference-19.png", "teacher-portal.png"
+    ];
+
+    const thumbs = document.getElementById("thumbs");
+    const mainImg = document.getElementById("mainImg");
+    const currentName = document.getElementById("currentName");
+
+    files.forEach((name, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thumb" + (idx === 0 ? " active" : "");
+      btn.textContent = name;
+      btn.addEventListener("click", () => {
+        mainImg.src = name;
+        currentName.textContent = name;
+        document.querySelectorAll(".thumb").forEach(el => el.classList.remove("active"));
+        btn.classList.add("active");
+      });
+      thumbs.appendChild(btn);
+    });
+
+    mainImg.addEventListener("error", () => {
+      currentName.textContent = mainImg.getAttribute("src") + " — تعذّر تحميل الصورة من هذا المسار";
+    });
+
+    const schoolSelect = document.getElementById("schoolSelect");
+    const titleInput = document.getElementById("titleInput");
+    const bodyInput = document.getElementById("bodyInput");
+    const sheetTitle = document.getElementById("sheetTitle");
+    const sheetSchool = document.getElementById("sheetSchool");
+    const sheetBody = document.getElementById("sheetBody");
+
+    function syncSheet() {
+      sheetTitle.textContent = titleInput.value.trim() || "إعلان مدرسي";
+      sheetSchool.textContent = "الجهة: " + schoolSelect.value + " — مدارس البطمة";
+      sheetBody.textContent = bodyInput.value.trim();
+    }
+
+    [schoolSelect, titleInput, bodyInput].forEach(el => el.addEventListener("input", syncSheet));
+    document.getElementById("printBtn").addEventListener("click", () => {
+      syncSheet();
+      window.print();
+    });
+  </script>
+</body>
+</html>
