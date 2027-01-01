@@ -3,266 +3,264 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مدارس البطمة — واجهة مداد الوطني</title>
+  <title>مدارس البطمة — نظام مداد الوطني</title>
   <style>
     :root {
-      --bg-navy: #0f356c;
-      --bg-card: #164486;
-      --bg-soft: rgba(255, 255, 255, 0.08);
-      --text-main: #ffffff;
-      --text-muted: #d6e4f7;
-      --accent: #38bdf8;
-      --border: rgba(255, 255, 255, 0.16);
+      --navy: #0c2d5c;
+      --navy-2: #143f7a;
+      --gold: #eab308;
+      --text: #ffffff;
+      --muted: #dbeafe;
+      --border: rgba(255, 255, 255, 0.18);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      background: linear-gradient(180deg, #0b2956 0%, var(--bg-navy) 100%);
-      color: var(--text-main);
+      background: linear-gradient(180deg, #081e3e 0%, var(--navy) 100%);
+      color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      line-height: 1.6;
     }
 
-    .container {
-      max-width: 1120px;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8, 30, 62, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 24px 16px 48px;
-    }
-
-    header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 20px;
-      border-radius: 16px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      margin-bottom: 24px;
+      gap: 10px;
     }
 
-    .brand h1 {
-      font-size: 1.45rem;
-      margin-bottom: 4px;
-    }
+    .brand-title { font-size: 1.15rem; font-weight: 800; color: var(--gold); }
+    .brand-sub { font-size: 0.8rem; color: var(--muted); }
 
-    .brand p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .nav-tabs {
+    .tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .nav-tabs button {
+    .tab-btn {
+      background: var(--navy-2);
+      color: var(--text);
       border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-main);
-      padding: 8px 14px;
-      border-radius: 10px;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
       cursor: pointer;
-      font-size: 0.9rem;
     }
 
-    .nav-tabs button.active {
-      background: var(--accent);
-      color: #06213d;
-      font-weight: 700;
+    .tab-btn.active {
+      background: var(--gold);
+      color: #081e3e;
+      font-weight: 800;
       border-color: transparent;
     }
 
-    .hero-card {
-      background: var(--bg-card);
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+
+    .viewer {
+      background: var(--navy-2);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 24px;
+      padding: 14px;
+      margin-bottom: 18px;
     }
 
-    .hero-card img {
+    .viewer-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .viewer-head h1 { font-size: 1.05rem; }
+    .viewer-head span { font-size: 0.82rem; color: var(--muted); direction: ltr; }
+
+    .screen-box {
+      background: #06162e;
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .screen-box img {
       width: 100%;
-      max-height: 520px;
+      max-height: 78vh;
       object-fit: contain;
-      border-radius: 12px;
-      background: #081e3e;
+      border-radius: 8px;
       display: block;
-      margin-bottom: 12px;
+      margin: 0 auto;
     }
 
-    .fallback-box {
+    .notice {
       display: none;
-      padding: 16px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px dashed var(--border);
-      color: var(--text-muted);
-      margin-bottom: 12px;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      font-size: 0.88rem;
     }
 
-    .grid {
+    .sections-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
     }
 
-    .stat {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .stat .label {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
-    .stat .value {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-top: 4px;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-    }
-
-    .thumb {
-      background: var(--bg-card);
+    .card {
+      background: var(--navy-2);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 8px;
       cursor: pointer;
-      text-align: center;
     }
 
-    .thumb img {
+    .card.active { outline: 2px solid var(--gold); }
+
+    .card img {
       width: 100%;
-      height: 110px;
+      height: 120px;
       object-fit: cover;
       border-radius: 8px;
       display: block;
       margin-bottom: 6px;
     }
 
-    .thumb span {
-      font-size: 0.8rem;
-      color: var(--text-muted);
+    .card .t { font-size: 0.84rem; font-weight: 700; }
+    .card .f { font-size: 0.72rem; color: var(--muted); direction: ltr; text-align: right; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 24px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <h1>واجهة مداد الوطني لمدارس البطمة</h1>
-        <p>نظام إدارة التعليم — المدارس، المعلمون، الطلاب، أولياء الأمور، الحضور، والأداء الأكاديمي</p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-title">مدارس البطمة — مداد الوطنية</div>
+        <div class="brand-sub">متبرع المدرسة: أبو محمد المحيميد | تصميم وإدارة: محمد المحيميد</div>
       </div>
-      <div class="nav-tabs" id="viewTabs">
-        <button class="active" data-src="dashboard-school.png">لوحة المدرسة</button>
-        <button data-src="dashboard-wide.png">العرض الواسع</button>
-        <button data-src="dashboard-mobile.png">نسخة الهاتف</button>
-      </div>
-    </header>
+      <nav class="tabs" id="tabs"></nav>
+    </div>
+  </header>
 
-    <section class="hero-card">
-      <img id="mainPreview" src="dashboard-school.png" alt="واجهة مداد الوطني لمدارس البطمة" />
-      <div id="imgFallback" class="fallback-box">
-        تعذّر تحميل الصورة الحالية من المستودع. يتم عرض الواجهة النصية والبيانات الأساسية بنجاح.
+  <main class="wrap">
+    <section class="viewer">
+      <div class="viewer-head">
+        <h1 id="activeTitle">الرئيسية — مدارس البطمة</h1>
+        <span id="activeFile">1000600477.png</span>
       </div>
-      <p id="captionText">المعاينة الحالية: dashboard-school.png</p>
-    </section>
-
-    <section class="grid">
-      <div class="stat">
-        <div class="label">الصلاحيات</div>
-        <div class="value">قائمة على الأدوار</div>
+      <div class="screen-box">
+        <img id="activeImg" src="1000600477.png" alt="واجهة مدارس البطمة" />
       </div>
-      <div class="stat">
-        <div class="label">المتابعة اليومية</div>
-        <div class="value">الحضور والمراسلات</div>
-      </div>
-      <div class="stat">
-        <div class="label">التوافق</div>
-        <div class="value">RTL / هاتف وشاشة</div>
+      <div class="notice" id="noticeBox">
+        تعذّر العثور على ملف الصورة في نفس مجلد الاستضافة. تأكد من رفع صور <code>.png</code> و<code>.jpg</code> بجانب <code>index.html</code>.
       </div>
     </section>
 
-    <section class="gallery" id="gallery"></section>
-  </div>
+    <section class="sections-grid" id="cards"></section>
+
+    <footer>
+      نظام مدارس البطمة — البراء بن عازب، نبع العلم، والمخرم الأساسية
+    </footer>
+  </main>
 
   <script>
-    const images = [
-      { file: "dashboard-school.png", label: "لوحة المدرسة" },
-      { file: "dashboard-wide.png", label: "لوحة واسعة" },
-      { file: "dashboard-mobile.png", label: "لوحة الهاتف" },
-      { file: "reference-01.png", label: "مرجع 01" },
-      { file: "reference-02.png", label: "مرجع 02" },
-      { file: "reference-03.png", label: "مرجع 03" },
-      { file: "reference-04.png", label: "مرجع 04" },
-      { file: "reference-05.png", label: "مرجع 05" }
+    const pages = [
+      { title: "الرئيسية — مدارس البطمة", file: "1000600477.png", fallback: "1000600507.jpg" },
+      { title: "لوحة البراء بن عازب", file: "1000600479.png", fallback: "1000600503.png" },
+      { title: "بوابة الدخول والخدمات", file: "1000600513.png", fallback: "1000600477.png" },
+      { title: "المعلمون والحضور والخريطة", file: "1000600511.png", fallback: "1000600514.png" },
+      { title: "دفتر الصف والطلاب (قالب)", file: "1000600501.png", fallback: "1000600516.png" },
+      { title: "ملف الطالب (الصف الخامس)", file: "1000600505.png", fallback: "1000600501.png" },
+      { title: "بوابة المخرم ونبع العلم", file: "1000600502.png", fallback: "1000600512.png" },
+      { title: "إعلانات ومتفوقو المخرم", file: "1000600506.png", fallback: "1000600504.png" },
+      { title: "كادر المعلمين (قالب)", file: "1000600516.png", fallback: "1000600501.png" },
+      { title: "الإعلانات والوسائط", file: "1000600504.png", fallback: "1000600506.png" },
+      { title: "المدارس (المخرم والبراء)", file: "1000600512.png", fallback: "1000600502.png" },
+      { title: "النسخة التفاعلية (هاتف)", file: "1000599761.png", fallback: "1000600500.png" },
+      { title: "المتابعة والإحصاءات", file: "1000600478.png", fallback: "1000600517.png" },
+      { title: "الخريطة والإنذار السريع", file: "1000600514.png", fallback: "1000600511.png" },
+      { title: "لوحة الإدارة (مرجع)", file: "1000600510.jpg", fallback: "1000600477.png" }
     ];
 
-    const mainPreview = document.getElementById("mainPreview");
-    const fallbackBox = document.getElementById("imgFallback");
-    const captionText = document.getElementById("captionText");
-    const gallery = document.getElementById("gallery");
-    const tabs = document.querySelectorAll("#viewTabs button");
+    const tabsEl = document.getElementById("tabs");
+    const cardsEl = document.getElementById("cards");
+    const activeImg = document.getElementById("activeImg");
+    const activeTitle = document.getElementById("activeTitle");
+    const activeFile = document.getElementById("activeFile");
+    const noticeBox = document.getElementById("noticeBox");
 
-    let retryIndex = 0;
+    let currentIdx = 0;
+    let triedFallback = false;
 
-    function setPreview(file, label) {
-      retryIndex = 0;
-      fallbackBox.style.display = "none";
-      mainPreview.style.display = "block";
-      mainPreview.src = file;
-      mainPreview.alt = label || file;
-      captionText.textContent = "المعاينة الحالية: " + file;
+    function openPage(idx) {
+      currentIdx = idx;
+      triedFallback = false;
+      const p = pages[idx];
+      noticeBox.style.display = "none";
+      activeTitle.textContent = p.title;
+      activeFile.textContent = p.file;
+      activeImg.src = p.file;
+      activeImg.alt = p.title;
 
-      tabs.forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.src === file);
-      });
+      document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      document.querySelectorAll(".card").forEach((c, i) => c.classList.toggle("active", i === idx));
     }
 
-    mainPreview.addEventListener("error", () => {
-      retryIndex += 1;
-      if (retryIndex < images.length) {
-        const nextFile = images[retryIndex].file;
-        mainPreview.src = nextFile;
-        captionText.textContent = "تم التحويل تلقائياً إلى: " + nextFile;
+    activeImg.addEventListener("error", () => {
+      const p = pages[currentIdx];
+      if (!triedFallback && p.fallback && p.fallback !== p.file) {
+        triedFallback = true;
+        activeImg.src = p.fallback;
+        activeFile.textContent = p.file + " (بديل: " + p.fallback + ")";
       } else {
-        mainPreview.style.display = "none";
-        fallbackBox.style.display = "block";
+        noticeBox.style.display = "block";
       }
     });
 
-    tabs.forEach((btn) => {
-      btn.addEventListener("click", () => setPreview(btn.dataset.src, btn.textContent));
-    });
+    pages.forEach((p, idx) => {
+      const tab = document.createElement("button");
+      tab.className = "tab-btn" + (idx === 0 ? " active" : "");
+      tab.textContent = p.title;
+      tab.addEventListener("click", () => openPage(idx));
+      tabsEl.appendChild(tab);
 
-    images.forEach((item) => {
       const card = document.createElement("div");
-      card.className = "thumb";
-      card.innerHTML = `<img src="${item.file}" alt="${item.label}" loading="lazy" /><span>${item.label}</span>`;
-      const thumbImg = card.querySelector("img");
-      thumbImg.addEventListener("error", () => {
-        card.style.display = "none";
+      card.className = "card" + (idx === 0 ? " active" : "");
+      card.innerHTML = `<img src="${p.file}" alt="${p.title}" loading="lazy" /><div class="t">${p.title}</div><div class="f">${p.file}</div>`;
+      card.querySelector("img").addEventListener("error", function () {
+        if (p.fallback && this.dataset.fb !== "1") {
+          this.dataset.fb = "1";
+          this.src = p.fallback;
+        }
       });
-      card.addEventListener("click", () => setPreview(item.file, item.label));
-      gallery.appendChild(card);
+      card.addEventListener("click", () => openPage(idx));
+      cardsEl.appendChild(card);
     });
   </script>
 </body>
