@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إعلان مدرسي قابل للطباعة — مدارس البطمة</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="box">
+    <header>
+      <h1>نموذج الإعلان المدرسي</h1>
+      <div class="sub">مدرسة البراء بن عازب ومدرسة نبع العلم — مدارس البطمة</div>
+      <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="notice.html" class="active">نموذج الإعلان والطباعة</a>
+      </nav>
+    </header>
+
+    <section class="panel">
+      <h2>إعداد الإعلان</h2>
+      <div class="row">
+        <div>
+          <label for="schoolSelect">المدرسة</label>
+          <select id="schoolSelect">
+            <option value="مدرسة البراء بن عازب">مدرسة البراء بن عازب</option>
+            <option value="مدرسة نبع العلم">مدرسة نبع العلم</option>
+            <option value="مدرسة البراء بن عازب ومدرسة نبع العلم">كلتا المدرستين</option>
+          </select>
+        </div>
+        <div>
+          <label for="titleInput">عنوان الإعلان</label>
+          <input id="titleInput" type="text" value="تنويه هام لأولياء الأمور والطلاب" />
+        </div>
+      </div>
+      <div>
+        <label for="bodyInput">نص الإعلان</label>
+        <textarea id="bodyInput">يرجى الالتزام بالدوام المدرسي ومراجعة الإدارة بخصوص الجداول والأنشطة الأسبوعية.</textarea>
+      </div>
+      <button type="button" id="printBtn">طباعة الإعلان</button>
+
+      <div class="sheet">
+        <h3 id="sheetTitle">تنويه هام لأولياء الأمور والطلاب</h3>
+        <div class="meta" id="sheetSchool">الجهة: مدرسة البراء بن عازب — مدارس البطمة</div>
+        <div class="body" id="sheetBody">يرجى الالتزام بالدوام المدرسي ومراجعة الإدارة بخصوص الجداول والأنشطة الأسبوعية.</div>
+        <div class="sig">إدارة مدارس البطمة — تصميم وإدارة: محمد المحيميد</div>
+      </div>
+    </section>
+
+    <footer>مدارس البطمة — تصميم وإدارة: محمد المحيميد (محمد أبو منيار)</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
